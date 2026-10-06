@@ -1,0 +1,12 @@
+# IDE / outils locaux
+.idea/
+.freebuff/
+_notes/
+
+# Logs et artefacts de test
+*.log
+Source/librarian/smoke-cookies*.txt
+
+# OS
+.DS_Store
+Thumbs.db
