@@ -1,47 +1,64 @@
-# Lms
+# LMS — Système de Gestion de Bibliothèque
 
-Lms is a web application that exactly build for college and university base library management system. It built in simple raw php and simple database design.
+LMS est une application web conçue pour la gestion des bibliothèques de collèges
+et d'universités. Elle est développée en PHP natif, avec une base de données
+simple et une interface entièrement en français.
 
-## Setup
+![Tableau de bord du bibliothécaire](docs/screenshots/02-tableau-de-bord.png)
 
-1. Start MySQL/MariaDB (e.g. XAMPP) and create the `project` database.
-2. Import the base dump: `project.sql`.
-3. Apply the modernization migration: `schema-modernization.sql`
-   (idempotent — safe to re-run; see the STRICT-mode note in its header).
-   The old `password-hash-migration.sql` is superseded: `users.password`
-   is already `VARCHAR(255)`.
+## Captures d'écran
 
-The PHP app (`Source/librarian`) runs on the **unified schema** produced by
-the migration: `users` (+ `student_profiles` / `teacher_profiles`), `books`,
-`book_loans`, `fine_records`, `messages` and `book_requests`. The legacy
-tables are left in place (unused) until you are ready to retire them — the
-`RENAME TABLE` block at the bottom of `schema-modernization.sql` does that.
+| Page | Aperçu |
+| --- | --- |
+| Connexion bibliothécaire | ![Connexion bibliothécaire](docs/screenshots/01-connexion-bibliothecaire.png) |
+| Tableau de bord | ![Tableau de bord](docs/screenshots/02-tableau-de-bord.png) |
+| Liste des livres | ![Liste des livres](docs/screenshots/03-liste-des-livres.png) |
+| Emprunts en cours | ![Emprunts en cours](docs/screenshots/04-emprunts-en-cours.png) |
+| Site public | ![Site public](docs/screenshots/05-site-public.png) |
 
-Passwords are stored as bcrypt hashes. Legacy plaintext passwords are
-verified with a timing-safe compare and transparently re-hashed on each
-user's next successful login.
+## Installation
 
-## Running
+1. Démarrez MySQL/MariaDB (par ex. avec XAMPP) et créez la base `project`.
+2. Importez le dump de base : `project.sql`.
+3. Appliquez la migration de modernisation : `schema-modernization.sql`
+   (idempotente — peut être relancée sans risque ; voir la note sur le mode
+   STRICT dans son en-tête). L'ancien script `password-hash-migration.sql` est
+   obsolète : `users.password` est déjà en `VARCHAR(255)`.
 
-Any PHP 8 build works, e.g. the built-in server:
+L'application PHP (`Source/librarian`) fonctionne sur le **schéma unifié**
+produit par la migration : `users` (avec `student_profiles` /
+`teacher_profiles`), `books`, `book_loans`, `fine_records`, `messages` et
+`book_requests`. Les anciennes tables sont conservées (non utilisées) jusqu'à
+ce que vous soyez prêt à les retirer — le bloc `RENAME TABLE` en bas de
+`schema-modernization.sql` s'en charge.
+
+Les mots de passe sont stockés sous forme de hachages bcrypt. Les mots de passe
+en clair hérités des anciennes versions sont vérifiés par comparaison à
+constante de temps puis re-hachés de façon transparente à chaque prochaine
+connexion réussie de l'utilisateur.
+
+## Lancement
+
+Toute version de PHP 8 convient, par exemple le serveur intégré :
 
 ```bash
 php -S 127.0.0.1:8080 -t Source/librarian
 ```
 
-Then open <http://127.0.0.1:8080/> (librarian panel, default login
-`admin` / `admin` from the sample data) or
-<http://127.0.0.1:8080/user/> (public site with student/teacher portals).
+Ouvrez ensuite <http://127.0.0.1:8080/> (panneau bibliothécaire, connexion
+par défaut `admin` / `admin` avec les données d'exemple) ou
+<http://127.0.0.1:8080/user/> (site public avec les portails étudiant et
+enseignant).
 
-## Smoke test
+## Test de fumée
 
-`Source/librarian/tests/smoke-test.php` verifies both portals against the
-migrated database (login, dashboards, listings) and exercises the full
-issue → return → overdue-fine cycle, restoring the database afterwards:
+`Source/librarian/tests/smoke-test.php` vérifie les deux portails face à la
+base de données migrée (connexions, tableaux de bord, listes) et exerce le
+cycle complet prêt → retour → amende de retard avant de restaurer la base :
 
 ```bash
 php -S 127.0.0.1:8090 -t Source/librarian &
 php Source/librarian/tests/smoke-test.php http://127.0.0.1:8090
 ```
 
-Expects `ALL CHECKS PASSED` and exit code 0.
+Résultat attendu : `ALL CHECKS PASSED` et code de sortie 0.

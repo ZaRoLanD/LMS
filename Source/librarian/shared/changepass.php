@@ -20,14 +20,14 @@ if (isset($_POST["submit"])) {
 
     if (!lms_verify_password($cpass, $pass)) {
         $pass_alert = 'warning';
-        $pass_msg   = '<strong style="color:#333">Invalid!</strong> <span style="color: red;font-weight: bold; ">You entered wrong password</span>';
+        $pass_msg   = '<strong style="color:#333">Échec !</strong> <span style="color: red;font-weight: bold; ">Le mot de passe actuel est incorrect</span>';
     } elseif ($npass == $conpass) {
         q("update users set password = ? where id = ?", array(lms_hash_password($npass), $user['id']));
         $pass_alert = 'success';
-        $pass_msg   = '<strong style="color:#333">Success!</strong> <span style="color: green;font-weight: bold; ">Your password is changed.</span>';
+        $pass_msg   = '<strong style="color:#333">Succès !</strong> <span style="color: green;font-weight: bold; ">Votre mot de passe a été modifié.</span>';
     } else {
         $pass_alert = 'warning';
-        $pass_msg   = '<strong style="color:#333">Not match!</strong> <span style="color: red;font-weight: bold; ">Your password</span>';
+        $pass_msg   = '<strong style="color:#333">Non concordants !</strong> <span style="color: red;font-weight: bold; ">Les mots de passe saisis</span>';
     }
 }
 ?>
@@ -38,13 +38,13 @@ if (isset($_POST["submit"])) {
 				<div class="row">
 					<div class="col-md-6">
 						<div class="left">
-							<p><span>dashboard</span><?php echo e($rcfg['panel']); ?></p>
+							<p><span>Tableau de bord</span><?php echo e($rcfg['panel']); ?></p>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="right text-right">
-							<a href="dashboard.php?role=<?php echo urlencode($role); ?>"><i class="fas fa-home"></i>home</a>
-							<span class="disabled">change password</span>
+							<a href="dashboard.php?role=<?php echo urlencode($role); ?>"><i class="fas fa-home"></i>Accueil</a>
+							<span class="disabled">Changer le mot de passe</span>
 						</div>
 					</div>
 				</div>
@@ -53,16 +53,16 @@ if (isset($_POST["submit"])) {
 				<div class="col-md-12">
 					<form action="" class="pass-content" method="post">
 
-						<b>Current Password:</b>
-						<input type="password" class="form-control mt-10" name="cpassword" placeholder="Current password">
+						<b>Mot de passe actuel :</b>
+						<input type="password" class="form-control mt-10" name="cpassword" placeholder="Mot de passe actuel">
 						<br>
-						<b>New Password:</b>
-						<input type="password" class="form-control mt-10" name="npassword" placeholder="New password">
+						<b>Nouveau mot de passe :</b>
+						<input type="password" class="form-control mt-10" name="npassword" placeholder="Nouveau mot de passe">
 						<br>
-						<b>Conform Password:</b>
-						<input type="password" class="form-control mt-10" name="conpass" placeholder="Conform password">
+						<b>Confirmer le mot de passe :</b>
+						<input type="password" class="form-control mt-10" name="conpass" placeholder="Confirmez le mot de passe">
 						<br>
-						<input type="submit" name="submit" class="btn" value="Change Password">
+						<input type="submit" name="submit" class="btn" value="Changer le mot de passe">
 					</form>
 					<?php if (!empty($pass_alert)) { ?>
 						<div class="alert alert-<?php echo $pass_alert; ?>">

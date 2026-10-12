@@ -53,13 +53,13 @@ $member = isset($_SESSION["issue_member_id"])
 			<div class="row">
 				<div class="col-md-6">
 					<div class="left">
-						<p><span>dashboard</span>Control panel</p>
+						<p><span>Tableau de bord</span>Panneau de contrôle</p>
 					</div>
 				</div>
 				<div class="col-md-6">
 					<div class="right text-right">
-						<a href="dashboard.php"><i class="fas fa-home"></i>home</a>
-						<span class="disabled">teacher issue book</span>
+						<a href="dashboard.php"><i class="fas fa-home"></i>Accueil</a>
+						<span class="disabled">Prêter à un enseignant</span>
 					</div>
 				</div>
 			</div>
@@ -89,7 +89,7 @@ $member = isset($_SESSION["issue_member_id"])
 											</select>
 										</td>
 										<td>
-											<input type="submit" class="btn btn-info" value="select" name="submit1">
+											<input type="submit" class="btn btn-info" value="Sélectionner" name="submit1">
 										</td>
 									</tr>
 								</table>
@@ -97,7 +97,7 @@ $member = isset($_SESSION["issue_member_id"])
 								<table class="table table-bordered">
                                     <tr>
                                         <td>
-                                           <input type="text" class="form-control" value="<?php echo e($member['role']); ?>" disabled>
+                                           <input type="text" class="form-control" value="<?php echo e(lms_role_label($member['role'])); ?>" disabled>
                                         </td>
                                     </tr>
                                     <tr>
@@ -141,12 +141,12 @@ $member = isset($_SESSION["issue_member_id"])
                                     </tr>
                                     <tr>
                                         <td>
-                                           <input type="text" class="form-control" value="<?php echo date("Y-m-d"); ?>" disabled>
+                                           <input type="text" class="form-control" value="<?php echo lms_date_fr(date("Y-m-d")); ?>" disabled>
                                         </td>
                                     </tr>
                                     <tr>
                                         <td>
-                                           <input type="text" class="form-control" value="<?php echo $rdate; ?>" disabled>
+                                           <input type="text" class="form-control" value="<?php echo lms_date_fr($rdate); ?>" disabled>
                                         </td>
                                     </tr>
                                     <tr>
@@ -156,7 +156,7 @@ $member = isset($_SESSION["issue_member_id"])
                                     </tr>
                                     <tr>
                                         <td>
-                                           <input type="submit" name="submit2" class="btn btn-info" value="Issue Book">
+                                           <input type="submit" name="submit2" class="btn btn-info" value="Prêter le livre">
                                         </td>
                                     </tr>
                                 </table>
@@ -171,13 +171,13 @@ $member = isset($_SESSION["issue_member_id"])
                                     if (!$book) {
                                         ?>
                                         <div class="alert alert-danger col-lg-6 col-lg-push-3">
-                                        <strong style="">Unknown book.</strong>
+                                        <strong style="">Livre inconnu.</strong>
                                         </div>
                                       <?php
                                     } elseif ((int) $book['available'] <= 0) {
                                         ?>
                                         <div class="alert alert-danger col-lg-6 col-lg-push-3">
-                                        <strong style="">This book is not available.</strong>
+                                        <strong style="">Ce livre n'est pas disponible.</strong>
                                         </div>
                                       <?php
                                     } else {
@@ -197,7 +197,7 @@ $member = isset($_SESSION["issue_member_id"])
                                             unset($_SESSION["issue_member_id"]);
                                             ?>
                                                 <script type="text/javascript">
-                                                    alert("books issued successfully");
+                                                    alert("Livre prêté avec succès");
                                                     window.location.href=window.location.href;
                                                 </script>
                                             <?php
@@ -205,7 +205,7 @@ $member = isset($_SESSION["issue_member_id"])
                                             db()->rollBack();
                                             ?>
                                                 <div class="alert alert-danger col-lg-6 col-lg-push-3">
-                                                <strong style="">Issuing failed, please try again.</strong>
+                                                <strong style="">Échec du prêt, veuillez réessayer.</strong>
                                                 </div>
                                             <?php
                                         }

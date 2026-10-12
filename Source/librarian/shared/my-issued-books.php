@@ -20,13 +20,13 @@ $res = lms_issued_books($user['id']);
 				<div class="row">
 					<div class="col-md-6">
 						<div class="left">
-							<p><span>dashboard</span><?php echo e($rcfg['panel']); ?></p>
+							<p><span>Tableau de bord</span><?php echo e($rcfg['panel']); ?></p>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="right text-right">
-							<a href="dashboard.php?role=<?php echo urlencode($role); ?>"><i class="fas fa-home"></i>home</a>
-							<span class="disabled">my issued books</span>
+							<a href="dashboard.php?role=<?php echo urlencode($role); ?>"><i class="fas fa-home"></i>Accueil</a>
+							<span class="disabled">Mes emprunts</span>
 						</div>
 					</div>
 				</div>
@@ -37,10 +37,10 @@ $res = lms_issued_books($user['id']);
 						<div class="st-issuedBook">
 							<table id="dtBasicExample" class="table table-dark table-striped text-center">								<thead>
 								   <tr>
-                                        <th>Books Name</th>
-                                        <th>Issue Date</th>
-                                        <th>Return Date</th>
-                                        <th>Status</th>
+                                        <th>Titre</th>
+                                        <th>Date de prêt</th>
+                                        <th>Date de retour</th>
+                                        <th>Statut</th>
 							   </tr>
 								</thead>
                                 <tbody>
@@ -49,7 +49,7 @@ $res = lms_issued_books($user['id']);
                                     echo "<td>"; echo e($row["book_title"]); echo "</td>";
                                     echo "<td>"; echo e($row["issue_date"]); echo "</td>";
                                     echo "<td>"; echo e($row["due_date"]); echo "</td>";
-                                    echo "<td>"; echo e($row["returned_at"] ? 'returned' : 'issued'); echo "</td>";
+                                    echo "<td>"; echo e($row["returned_at"] ? 'retourné' : 'prêté'); echo "</td>";
                                     echo "</tr>";
                                 } ?>
 							  </tbody>

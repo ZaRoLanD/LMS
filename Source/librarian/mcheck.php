@@ -1,8 +1,8 @@
 <?php
 
     $to = "utterpompously@gmail.com";
-    $subject = "Account Conformation";
-    $message = "Your account is approved. Now you can login your account";
+    $subject = "Confirmation de compte";
+    $message = "Votre compte est approuvé. Vous pouvez maintenant vous connecter à votre compte.";
     $header = "From: parttimemail18@gmail.com";
     $result = mail ($to,$subject,$message,$header);
 //    if(mail($to,$subject,$message,$header)){
@@ -12,10 +12,10 @@
 ////		echo "Mail can't send";
 ////	}
      if( $result == true){
-         echo "Message sent successfully.";
+         echo "Message envoyé avec succès.";
      }
      else{
-         echo "Message can't be send";
+         echo "Échec de l'envoi du message";
      }
   
   

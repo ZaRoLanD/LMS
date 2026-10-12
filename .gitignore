@@ -1,3 +1,8 @@
+# Packages d'outillage local
+node_modules/
+package.json
+package-lock.json
+
 # IDE / outils locaux
 .idea/
 .freebuff/

@@ -17,13 +17,13 @@
 				<div class="row">
 					<div class="col-md-6">
 						<div class="left">
-							<p><span>dashboard</span>Control panel</p>
+							<p><span>Tableau de bord</span>Panneau de contrôle</p>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="right text-right">
-							<a href="dashboard.php"><i class="fas fa-home"></i>home</a>
-							<span class="disabled">user status</span>
+							<a href="dashboard.php"><i class="fas fa-home"></i>Accueil</a>
+							<span class="disabled">Statut des utilisateurs</span>
 						</div>
 					</div>
 				</div>
@@ -34,11 +34,11 @@
                                  <table id="dtBasicExample" class="table table-striped table-dark text-center">
                                        <thead>
                                             <tr>
-                                                <th>Name</th>
-                                                <th>Username</th>
-                                                <th>User Type</th>
-                                                <th>Email</th>
-                                                <th>Status</th>
+                                                <th>Nom</th>
+                                                <th>Nom d'utilisateur</th>
+                                                <th>Type d'utilisateur</th>
+                                                <th>E-mail</th>
+                                                <th>Statut</th>
                                                 <th>Action</th>
                                             </tr>
                                        </thead>
@@ -49,9 +49,9 @@
                                                     echo "<tr>";
                                                     echo "<td>"; echo e($row["name"]); echo "</td>";
                                                     echo "<td>"; echo e($row["username"]); echo "</td>";
-                                                    echo "<td>"; echo e($row["role"]); echo "</td>";
+                                                    echo "<td>"; echo e(lms_role_label($row["role"])); echo "</td>";
                                                     echo "<td>"; echo e($row["email"]); echo "</td>";
-                                                    echo "<td>"; echo e($row["status"]); echo "</td>";
+                                                    echo "<td>"; echo e(lms_status_label($row["status"])); echo "</td>";
                                                     echo "<td>";
                                                     ?>
                                                         <ul>

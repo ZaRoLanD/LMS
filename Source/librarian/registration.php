@@ -2,10 +2,10 @@
 	include 'inc/connection.php';
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Library Management System</title>
+    <title>LMS — Système de Gestion de Bibliothèque</title>
     <link rel="stylesheet" href="inc/css/bootstrap.min.css">
     <link rel="stylesheet" href="inc/css/fontawesome-all.min.css">
     <link rel="stylesheet" href="inc/css/pro1.css">
@@ -42,38 +42,38 @@
     <div class="registration">
         <div class="reg-wrapper">
             <div class="reg-header text-center">
-                <h2>Library management system</h2>
+                <h2>Système de Gestion de Bibliothèque</h2>
             </div>
             <div class="gap-40"></div>
             <div class="reg-body">
-                <h4 style="text-align: center; margin-bottom: 25px;">Librarian registration form</h4>
+                <h4 style="text-align: center; margin-bottom: 25px;">Inscription — Bibliothécaire</h4>
                 <form action="" class="form-inline" method="post">
                     <div class="form-group">
-                        <label for="name" class="text-right">Name <span>*</span></label>
-                        <input type="text" class="form-control custom" placeholder="Your Name" name="name" required=""/>
+                        <label for="name" class="text-right">Nom <span>*</span></label>
+                        <input type="text" class="form-control custom" placeholder="Votre nom" name="name" required=""/>
                     </div>
                     <div class="form-group">
-                         <label for="username">Username <span>*</span></label>
-                        <input type="text" class="form-control custom" placeholder="Username" name="username" required=""/>
+                         <label for="username">Nom d'utilisateur <span>*</span></label>
+                        <input type="text" class="form-control custom" placeholder="Nom d'utilisateur" name="username" required=""/>
                     </div>
                     <div class="form-group">
-                         <label for="password">Password <span>*</span></label>
-                        <input type="password" class="form-control custom" placeholder="Password" name="password" required=""/>
+                         <label for="password">Mot de passe <span>*</span></label>
+                        <input type="password" class="form-control custom" placeholder="Mot de passe" name="password" required=""/>
                     </div>
                     <div class="form-group">
-                         <label for="email">Email <span>*</span></label>
-                        <input type="text" class="form-control custom" placeholder="Email" name="email" required=""/>
+                         <label for="email">E-mail <span>*</span></label>
+                        <input type="text" class="form-control custom" placeholder="E-mail" name="email" required=""/>
                     </div>
                     <div class="form-group">
-                         <label for="phone">Phone No <span>*</span></label>
-                        <input type="text" class="form-control custom" placeholder="Phone No" name="phone" required=""/>
+                         <label for="phone">Téléphone <span>*</span></label>
+                        <input type="text" class="form-control custom" placeholder="Téléphone" name="phone" required=""/>
                     </div>
                     <div class="form-group">
-                         <label for="address">Address <span>*</span></label>
-                        <textarea name="address" id="address"  class="form-control custom" placeholder="Your address"></textarea>
+                         <label for="address">Adresse <span>*</span></label>
+                        <textarea name="address" id="address"  class="form-control custom" placeholder="Votre adresse"></textarea>
                     </div>
                     <div class="submit">
-                        <input type="submit" value="Register" class="btn change" name="submit">
+                        <input type="submit" value="S'inscrire" class="btn change" name="submit">
                     </div>
                 </form>
             </div>
@@ -87,7 +87,7 @@
                     );
                     ?>
                         <div class="alert alert-success col-lg-6">
-                            Registration successfully, You will get email when your account is approved
+                            Inscription réussie. Vous recevrez un e-mail lorsque votre compte sera approuvé.
                         </div>
                     <?php
                 }
@@ -95,7 +95,7 @@
         </div>
     </div>
     <div class="footer text-center">
-        <p>&copy; All rights reserved utter pompously</p>
+        <p>&copy; Tous droits réservés</p>
     </div>
 
     <script src="inc/js/jquery-2.2.4.min.js"></script>

@@ -11,7 +11,7 @@
 		$regno = isset($_POST["regno"]) ? $_POST["regno"] : '';
 		$address = isset($_POST["address"]) ? $_POST["address"] : '';
 		if ($name == "" | $username =="" | $password =="" | $email == "" | $phone == "" | $sem == "" | $dept == "" | $session == "" | $regno == "" | $address == "") {
-			$error_m= "Error! <span>Feild mustn't be empty</span>";
+			$error_m= "Erreur ! <span>Aucun champ ne doit rester vide</span>";
 		}
 		$photo = "upload/avatar.jpg";
 		$utype = "student";
@@ -22,17 +22,17 @@
 		$exists_r = q_exists("select 1 from student_profiles where regno = ?", array($regno));
 
 		if($exists_u){
-			$error_uname = "Username already exist";
+			$error_uname = "Ce nom d'utilisateur existe déjà";
         }elseif($exists_e){
-            $error_email = "Email already exist";
+            $error_email = "Cet e-mail existe déjà";
         }elseif($exists_p){
-            $error_phone = "Phone already registered";
+            $error_phone = "Ce numéro de téléphone est déjà enregistré";
         }elseif($exists_r){
-            $error_reg = "This regno already registered";
+            $error_reg = "Ce matricule est déjà enregistré";
         }elseif(strlen($username) < 6){
-            $error_ua ="Username too short";
+            $error_ua ="Nom d'utilisateur trop court";
         }elseif (filter_var($email, FILTER_VALIDATE_EMAIL)== false) {
-				$e_msg = "<div class='alert alert-danger'><strong>Error ! </strong>Email Address Not Valid</div>";
+				$e_msg = "<div class='alert alert-danger'><strong>Erreur ! </strong>Adresse e-mail invalide</div>";
         }else{
             $vkey = md5(time().$username);
 
@@ -48,8 +48,8 @@
             );
 
             $to = "$email";
-            $subject = "Email Verification";
-            $message = "<a href='http://localhost/lms/Source/librarian/shared/verify.php?role=student&vkey=$vkey'>Verify Email</a>";
+            $subject = "Vérification de votre e-mail";
+            $message = "<a href='http://localhost/lms/Source/librarian/shared/verify.php?role=student&vkey=$vkey'>Vérifier mon e-mail</a>";
             $headers = "From: parttimemail18@gmail.com \r\n";
             $headers.= "MIME-Version: 1.0". "\r\n";
             $headers.= "Content-type: text/html; charset=UTF-8". "\r\n";

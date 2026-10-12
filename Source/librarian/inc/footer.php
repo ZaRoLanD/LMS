@@ -4,7 +4,7 @@
 	</div>
 
     <div class="footer text-center">
-        <p>&copy; All rights reserved utter pompously</p>
+        <p>&copy; Tous droits réservés</p>
     </div>
 
 	<button type="button" id="lms-theme-toggle" title="Thème clair / sombre" aria-label="Basculer le thème"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>

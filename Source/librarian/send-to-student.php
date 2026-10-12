@@ -17,13 +17,13 @@
 				<div class="row">
 					<div class="col-md-6">
 						<div class="left">
-							<p><span>dashboard</span>Control panel</p>
+							<p><span>Tableau de bord</span>Panneau de contrôle</p>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="right text-right">
-							<a href="dashboard.php"><i class="fas fa-home"></i>home</a>
-							<span class="disabled">send Message to student</span>
+							<a href="dashboard.php"><i class="fas fa-home"></i>Accueil</a>
+							<span class="disabled">Message à un étudiant</span>
 						</div>
 					</div>
 				</div>
@@ -36,7 +36,7 @@
 								$title  = isset($_POST["title"]) ? $_POST["title"] : '';
 								$msg    = isset($_POST["msg"])   ? $_POST["msg"]   : '';
 								if ($title == "" | $msg =="" ) {
-									echo "<span style='color: red;'><b>Error !</b> Feild mustn't be empty</span>";
+									echo "<span style='color: red;'><b>Erreur !</b> Aucun champ ne doit rester vide</span>";
 								}else{
 									$recipient = q_one(
 										"select id from users where username = ? and role = 'student'",
@@ -47,7 +47,7 @@
 										"insert into messages (sender_id, receiver_id, title, body, is_read, sent_at) values (?, ?, ?, ?, 0, now())",
 										array($lib ? $lib['id'] : null, $recipient ? (int) $recipient['id'] : null, $title, $msg)
 									);
-									echo "<span style='color: green; margin-bottom: 10px;'><b>Success !</b>Message send successfully</span>";
+									echo "<span style='color: green; margin-bottom: 10px;'><b>Succès !</b> Message envoyé avec succès</span>";
 								}	
 							}
 						?>
@@ -74,16 +74,16 @@
                             </tr>
                             <tr>
                                 <td>
-                                    <input type="text" class="form-control" placeholder="Enter title" name="title">
+                                    <input type="text" class="form-control" placeholder="Titre du message" name="title">
                                 </td>
                             </tr>
                             <tr>
                                 <td>
-                                    <textarea name="msg" class="form-control" placeholder="Message here...."></textarea>
+                                    <textarea name="msg" class="form-control" placeholder="Votre message…"></textarea>
                                 </td>
                             </tr>
                         </table>
-                        <input type="submit" name="submit" value="Send Message" class="btn btn-info">
+                        <input type="submit" name="submit" value="Envoyer le message" class="btn btn-info">
                     </form>
 				</div>
 			</div>					

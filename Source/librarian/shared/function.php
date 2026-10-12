@@ -37,7 +37,7 @@ if (isset($_POST["submit"])) {
     }
     foreach ($empty_fields as $field) {
         if ($field == "") {
-            $error_m = "<b>Error !</b> <span>Feild mustn't be empty</span>";
+            $error_m = "<b>Erreur !</b> <span>Aucun champ ne doit rester vide</span>";
             break;
         }
     }
@@ -55,24 +55,24 @@ if (isset($_POST["submit"])) {
 
     if (!isset($error_m) && ($exists_u || $exists_e || $exists_p || $exists_r)) {
         if ($exists_u) {
-            $error_uname = "Username already exist";
+            $error_uname = "Ce nom d'utilisateur existe déjà";
         } elseif ($exists_e) {
-            $error_email = "Email already exist";
+            $error_email = "Cet e-mail existe déjà";
         } elseif ($exists_p) {
-            $error_phone = "Phone already registered";
+            $error_phone = "Ce numéro de téléphone est déjà enregistré";
         } else {
-            $error_reg = $role === 'student' ? "This regno already registered" : "This idno already registered";
+            $error_reg = $role === 'student' ? "Ce matricule est déjà enregistré" : "Ce matricule est déjà enregistré";
         }
     } elseif (strlen($username) < 6) {
-        $error_ua = "<b>Username too short !</b> <span>Your username must be 6-16 character </span>";
+        $error_ua = "<b>Nom d'utilisateur trop court !</b> <span>Il doit contenir entre 6 et 16 caractères</span>";
     } elseif (strlen($username) > 16) {
-        $error_ua = "<b>Username too big !</b> <span>Your username must be 6-16 character</span>";
+        $error_ua = "<b>Nom d'utilisateur trop long !</b> <span>Il doit contenir entre 6 et 16 caractères</span>";
     } elseif (strlen($password) < 6) {
-        $error_pw = "<b>Password too short !</b> <span>Your password must be 6-16 character</span>";
+        $error_pw = "<b>Mot de passe trop court !</b> <span>Il doit contenir entre 6 et 16 caractères</span>";
     } elseif (strlen($password) > 16) {
-        $error_pw = "<b>Password too big !</b> <span>Your password must be 6-16 character</span>";
+        $error_pw = "<b>Mot de passe trop long !</b> <span>Il doit contenir entre 6 et 16 caractères</span>";
     } elseif (filter_var($email, FILTER_VALIDATE_EMAIL) == false) {
-        $e_msg = "<strong>Error ! </strong> <span>Email Address Not Valid</span>";
+        $e_msg = "<strong>Erreur ! </strong> <span>Adresse e-mail invalide</span>";
     } else {
         $vkey    = md5(time() . $username);
         $photo   = "upload/avatar.jpg";
@@ -104,14 +104,14 @@ if (isset($_POST["submit"])) {
             $created = true;
         } catch (PDOException $ex) {
             db()->rollBack();
-            $error_m = "<b>Error !</b> <span>Registration failed, please try again</span>";
+            $error_m = "<b>Erreur !</b> <span>L'inscription a échoué, veuillez réessayer</span>";
         }
 
         if ($created) {
             $verify_url = 'http://localhost/lms/Source/librarian/shared/verify.php?role=' . $role . '&vkey=' . $vkey;
             $to         = $email;
-            $subject    = "Email Verification";
-            $message    = "<a href='$verify_url'>Verify Email</a>";
+            $subject    = "Vérification de votre e-mail";
+            $message    = "<a href='$verify_url'>Vérifier mon e-mail</a>";
             $headers    = "From: parttimemail18@gmail.com \r\n";
             $headers   .= "MIME-Version: 1.0" . "\r\n";
             $headers   .= "Content-type: text/html; charset=UTF-8" . "\r\n";

@@ -24,13 +24,13 @@ if (isset($_POST["submit1"])) {
 				<div class="row">
 					<div class="col-md-6">
 						<div class="left">
-							<p><span>dashboard</span><?php echo e($rcfg['panel']); ?></p>
+							<p><span>Tableau de bord</span><?php echo e($rcfg['panel']); ?></p>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="right text-right">
-							<a href="dashboard.php?role=<?php echo urlencode($role); ?>"><i class="fas fa-home"></i>home</a>
-							<span class="disabled">books</span>
+							<a href="dashboard.php?role=<?php echo urlencode($role); ?>"><i class="fas fa-home"></i>Accueil</a>
+							<span class="disabled">Livres</span>
 						</div>
 					</div>
 				</div>
@@ -40,10 +40,10 @@ if (isset($_POST["submit1"])) {
 					<table class="table ">
 						<tr>
 							<td>
-								<input type="text" name="search" class="form-control" placeholder="Enter book name">
+								<input type="text" name="search" class="form-control" placeholder="Titre du livre">
 							</td>
 							<td>
-								 <input type="submit" name="submit1" class="btn btn-info" value="Search Book">
+								 <input type="submit" name="submit1" class="btn btn-info" value="Rechercher">
 							</td>
 						</tr>
 					</table>
@@ -62,7 +62,7 @@ if (isset($_POST["submit1"])) {
                         echo "</br>";
                         echo "<b>" . e($row["title"]); "</b>";
                         echo "</br>";
-                        echo "<b>" . "Available: " . e($row["available"]); "</b>";
+                        echo "<b>" . "Disponibles : " . e($row["available"]); "</b>";
                         echo "</td>";
 
                         if ($i >= 4) {

@@ -23,13 +23,13 @@ $utype    = $user['role'];
 				<div class="row">
 					<div class="col-md-6">
 						<div class="left">
-							<p><span>dashboard</span><?php echo e($rcfg['panel']); ?></p>
+							<p><span>Tableau de bord</span><?php echo e($rcfg['panel']); ?></p>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="right text-right">
-							<a href="dashboard.php?role=<?php echo urlencode($role); ?>"><i class="fas fa-home"></i>home</a>
-							<span class="disabled">request book</span>
+							<a href="dashboard.php?role=<?php echo urlencode($role); ?>"><i class="fas fa-home"></i>Accueil</a>
+							<span class="disabled">Demander un livre</span>
 						</div>
 					</div>
 				</div>
@@ -42,13 +42,13 @@ $utype    = $user['role'];
                             $bname = isset($_POST['bname']) ? $_POST['bname'] : '';
                             $burl  = isset($_POST['burl'])  ? $_POST['burl']  : '';
                             if ($bname == "" || $burl == "") {
-                                echo "<span style='color: red;'><b>Error !</b> Feild mustn't be empty</span>";
+                                echo "<span style='color: red;'><b>Erreur !</b> Aucun champ ne doit rester vide</span>";
                             } else {
                                 q(
                                     "insert into book_requests (user_id, book_title, url, is_read, created_at) values (?, ?, ?, 0, now())",
                                     array($user['id'], $bname, $burl)
                                 );
-                                echo "<span style='color: green;'><b>Success !</b> Books request send successfully.</span>";
+                                echo "<span style='color: green;'><b>Succès !</b> Demande envoyée avec succès.</span>";
                             }
                         }
                     ?>
@@ -64,12 +64,12 @@ $utype    = $user['role'];
                         </tr>
                         <tr>
                             <td>
-                              <input type="text" class="form-control bdr" name="bname" value="" placeholder="Request book name">
+                              <input type="text" class="form-control bdr" name="bname" value="" placeholder="Titre du livre demandé">
                             </td>
                         </tr>
                         <tr>
                             <td>
-                                <input type="text" class="form-control" value="<?php echo e($utype); ?>" disabled>
+                                <input type="text" class="form-control" value="<?php echo e(lms_role_label($utype)); ?>" disabled>
                             </td>
                         </tr>
                         <tr>
@@ -79,11 +79,11 @@ $utype    = $user['role'];
                         </tr>
                         <tr>
                             <td>
-                              <input type="text" class="form-control bdr" name="burl" value="" placeholder="Books url">
+                              <input type="text" class="form-control bdr" name="burl" value="" placeholder="Lien (URL) du livre">
                             </td>
                         </tr>
                     </table>
-                    <input type="submit" name="submit" value="Send Request" class="btn">
+                    <input type="submit" name="submit" value="Envoyer la demande" class="btn">
 				</form>
 			</div>
 		</div>

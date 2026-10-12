@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 	<meta charset="UTF-8">
-	<title>Library Management System</title>
+	<title>LMS — Système de Gestion de Bibliothèque</title>
 	<link rel="icon" type="image/png" href="dist/img/favicon.ico">
 	<link rel="stylesheet" href="dist/css/bootstrap.min.css">
 	<link rel="stylesheet" href="dist/css/fontawesome-all.min.css">
@@ -26,13 +26,13 @@
 							<li><a href=""><i class="fab fa-facebook-f"></i></a></li>
 							<li><a href=""><i class="fab fa-twitter"></i></a></li>
 							<li><a href=""><i class="fab fa-linkedin"></i></a></li>
-							<li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown">Login</a>
+							<li class="dropdown"><a href="#" class="dropdown-toggle" data-toggle="dropdown">Connexion</a>
                                 <ul class="dropdown-menu">
-                                    <li><a href="shared/index.php?role=student">Student Login</a></li>
-                                    <li><a href="shared/index.php?role=teacher">Teacher Login</a></li>
+                                    <li><a href="shared/index.php?role=student">Connexion étudiant</a></li>
+                                    <li><a href="shared/index.php?role=teacher">Connexion enseignant</a></li>
                                 </ul>
                             </li>
-							<li><a href="contactus.php">Contact Us</a></li>
+							<li><a href="contactus.php">Nous contacter</a></li>
 						</ul>		
 					</div>
 				</div>
@@ -46,14 +46,14 @@
 				<div class="overlay"></div>
 				<div class="text">
 					<div class="this-item">
-						<h2>welcome to our library</h2>
+						<h2>Bienvenue à la bibliothèque</h2>
 					</div>
 					<div class="this-item">
-						<h3>we stand behind your success</h3>
+						<h3>Nous accompagnons votre réussite</h3>
 					</div>
 					<div class="this-item">
-                        <p><a href="shared/registration.php?role=student">student registration</a></p>
-                        <p><a href="shared/registration.php?role=teacher">teacher registration</a></p>
+                        <p><a href="shared/registration.php?role=student">Inscription étudiant</a></p>
+                        <p><a href="shared/registration.php?role=teacher">Inscription enseignant</a></p>
 					</div>
 				</div>
 			</div>
@@ -61,14 +61,14 @@
 				<div class="overlay"></div>
 				<div class="text">
 					<div class="this-item">
-						<h2>welcome to our library</h2>
+						<h2>Bienvenue à la bibliothèque</h2>
 					</div>
 					<div class="this-item">
-						<h3>we stand behind your success</h3>
+						<h3>Nous accompagnons votre réussite</h3>
 					</div>
 					<div class="this-item">
-                        <p><a href="shared/registration.php?role=student">student registration</a></p>
-                        <p><a href="shared/registration.php?role=teacher">teacher registration</a></p>
+                        <p><a href="shared/registration.php?role=student">Inscription étudiant</a></p>
+                        <p><a href="shared/registration.php?role=teacher">Inscription enseignant</a></p>
 					</div>
 				</div>
 			</div>
@@ -76,14 +76,14 @@
 				<div class="overlay"></div>
 				<div class="text">
 					<div class="this-item">
-						<h2>welcome to our library</h2>
+						<h2>Bienvenue à la bibliothèque</h2>
 					</div>
 					<div class="this-item">
-						<h3>we stand behind your success</h3>
+						<h3>Nous accompagnons votre réussite</h3>
 					</div>
 					<div class="this-item">
-						<p><a href="shared/registration.php?role=student">student registration</a></p>
-						<p><a href="shared/registration.php?role=teacher">teacher registration</a></p>
+						<p><a href="shared/registration.php?role=student">Inscription étudiant</a></p>
+						<p><a href="shared/registration.php?role=teacher">Inscription enseignant</a></p>
 					</div>
 				</div>
 			</div>
@@ -91,14 +91,14 @@
 				<div class="overlay"></div>
 				<div class="text">
 					<div class="this-item">
-						<h2>welcome to our library</h2>
+						<h2>Bienvenue à la bibliothèque</h2>
 					</div>
 					<div class="this-item">
-						<h3>We stand behind your success</h3>
+						<h3>Nous accompagnons votre réussite</h3>
 					</div>
 					<div class="this-item">
-                        <p><a href="shared/registration.php?role=student">student registration</a></p>
-                        <p><a href="shared/registration.php?role=teacher">teacher registration</a></p>
+                        <p><a href="shared/registration.php?role=student">Inscription étudiant</a></p>
+                        <p><a href="shared/registration.php?role=teacher">Inscription enseignant</a></p>
 					</div>
 				</div>
 			</div>
@@ -106,14 +106,14 @@
 				<div class="overlay"></div>
 				<div class="text">
 					<div class="this-item">
-						<h2>welcome to our library</h2>
+						<h2>Bienvenue à la bibliothèque</h2>
 					</div>
 					<div class="this-item">
-						<h3>We stand behind your success</h3>
+						<h3>Nous accompagnons votre réussite</h3>
 					</div>
 					<div class="this-item">
-                        <p><a href="shared/registration.php?role=student">student registration</a></p>
-                        <p><a href="shared/registration.php?role=teacher">teacher registration</a></p>
+                        <p><a href="shared/registration.php?role=student">Inscription étudiant</a></p>
+                        <p><a href="shared/registration.php?role=teacher">Inscription enseignant</a></p>
 					</div>
 				</div>
 			</div>
@@ -121,14 +121,14 @@
 				<div class="overlay"></div>
 				<div class="text">
 					<div class="this-item">
-						<h2>welcome to our library</h2>
+						<h2>Bienvenue à la bibliothèque</h2>
 					</div>
 					<div class="this-item">
-						<h3>We stand behind your success</h3>
+						<h3>Nous accompagnons votre réussite</h3>
 					</div>
 					<div class="this-item">
-                        <p><a href="shared/registration.php?role=student">student registration</a></p>
-                        <p><a href="shared/registration.php?role=teacher">teacher registration</a></p>
+                        <p><a href="shared/registration.php?role=student">Inscription étudiant</a></p>
+                        <p><a href="shared/registration.php?role=teacher">Inscription enseignant</a></p>
 					</div>
 				</div>
 			</div>
@@ -136,7 +136,7 @@
 	</div>
 
 	<div class="footer text-center">
-		<p>&copy; All rights reserved utter pompously</p>
+		<p>&copy; Tous droits réservés</p>
 	</div>			
 
 	<script src="dist/js/jquery-2.2.4.min.js"></script>

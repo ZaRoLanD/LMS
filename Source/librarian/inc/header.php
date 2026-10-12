@@ -5,11 +5,11 @@
     $lib = lms_current_librarian();
  ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Library Management System</title>
+	<title>LMS — Système de Gestion de Bibliothèque</title>
 	<link rel="stylesheet" href="inc/css/bootstrap.min.css">
 	<link rel="stylesheet" href="inc/css/bootstrap-select.min.css">
 	<link rel="stylesheet" href="inc/css/fontawesome-all.min.css">
@@ -41,12 +41,12 @@
 					<div class="profile-pic">
                         <?php
                             if ($lib) {
-                                ?><img src="<?php echo $lib["photo"]; ?> " height="" width="" alt="something wrong" class="rounded-circle"></a> <?php
+                                ?><img src="<?php echo $lib["photo"]; ?> " height="" width="" alt="Photo de profil" class="rounded-circle"></a> <?php
                             }
                         ?>
 					</div>
 					<div class="profile-info text-center">
-						<span>Welcome!</span>
+						<span>Bienvenue !</span>
 						<h2>
               <?php
                 if ($lib) {
@@ -59,54 +59,50 @@
 				</div>
 				<div class="gap-30"></div>
 				<div class="sidebar-menu">
-					<h3>General</h3>
+					<h3>Général</h3>
 					<div class="border"></div>
 	                <ul>
 	                    <li class="menu <?php if($page=='home'){ echo 'active';} ?>">
-      						<a href="dashboard.php"><i class="fas fa-home"></i>Dashboard</a>
+      						<a href="dashboard.php"><i class="fas fa-home"></i>Tableau de bord</a>
     					</li>
     					
     					  <li class="menu <?php if($page=='profile'){ echo 'active';} ?>">
-      						<a href="profile.php"><i class="fas fa-id-card"></i>profile</a>
+      						<a href="profile.php"><i class="fas fa-id-card"></i>Profil</a>
     					</li>
 	                    <li class="menu <?php if($page=='sinfo'){ echo 'active';} ?>">
-      						<a href="all-student-info.php"><i class="fas fa-desktop"></i>all student information</a>
+      						<a href="all-student-info.php"><i class="fas fa-desktop"></i>Tous les étudiants</a>
     					</li>
     					<li class="menu <?php if($page=='tinfo'){ echo 'active';} ?>">
-      						<a href="all-teacher-info.php"><i class="fas fa-desktop"></i>all teacher information</a>
+      						<a href="all-teacher-info.php"><i class="fas fa-desktop"></i>Tous les enseignants</a>
     					</li>
     					<li class="menu menu-toggle2">
-      						<a href="#"><i class="fas fa-location-arrow"></i>manage book <span class="fa fa-chevron-down"></span></a>
-      						<ul class="menus2">
-      							<li><a href="add-book.php">add book</a></li>
-      							<li><a href="display-books.php">display books</a></li>
+      						<a href="#"><i class="fas fa-location-arrow"></i>Gérer les livres <span class="fa fa-chevron-down"></span></a>
+      						<ul class="menus2"><li><a href="add-book.php">Ajouter un livre</a></li>
+							<li><a href="display-books.php">Lister les livres</a></li>
       						</ul>
     					</li>
 	                   <li class="menu menu-toggle1">
-      						<a href="#"><i class="fas fa-list-alt"></i>issue book <span class="fa fa-chevron-down"></span></a>
-      						<ul class="menus1">
-      							<li><a href="student-issue-book.php">student issue book</a></li>
-      							<li><a href="teacher-issue-book.php">teacher issue book</a></li>
+      						<a href="#"><i class="fas fa-list-alt"></i>Prêter un livre <span class="fa fa-chevron-down"></span></a>
+      						<ul class="menus1"><li><a href="student-issue-book.php">Prêter à un étudiant</a></li>
+							<li><a href="teacher-issue-book.php">Prêter à un enseignant</a></li>
       						</ul>
     					</li>
     					<li class="menu menu-toggle3">
-      						<a href="#"><i class="fas fa-users"></i>manage users <span class="fa fa-chevron-down"></span></a>
-      						<ul class="menus3">
-      							<li><a href="add-student.php">add student</a></li>
-      							<li><a href="add-teacher.php">add teacher</a></li>
+      						<a href="#"><i class="fas fa-users"></i>Gérer les utilisateurs <span class="fa fa-chevron-down"></span></a>
+      						<ul class="menus3"><li><a href="add-student.php">Ajouter un étudiant</a></li>
+							<li><a href="add-teacher.php">Ajouter un enseignant</a></li>
       						</ul>
     					</li>
     					 <li class="menu <?php if($page=='ibook'){ echo 'active';} ?>">
-      						<a href="issued-books.php"><i class="fas fa-bookmark"></i>issued books</a>
+      						<a href="issued-books.php"><i class="fas fa-bookmark"></i>Livres prêtés</a>
     					</li>
     					<li class="menu <?php if($page=='rbook'){ echo 'active';} ?>">
-      						<a href="requested-books.php"><i class="fas fa-book"></i>view requested books</a>
+      						<a href="requested-books.php"><i class="fas fa-book"></i>Demandes de livres</a>
     					</li>
     					<li class="menu menu-toggle4">
-      						<a href="#"><i class="far fa-share-square"></i>send message to user <span class="fa fa-chevron-down"></span></a>
-      						<ul class="menus4">
-      							<li><a href="send-to-student.php">send to student</a></li>
-      							<li><a href="send-to-teacher.php">send to teacher</a></li>
+      						<a href="#"><i class="far fa-share-square"></i>Envoyer un message <span class="fa fa-chevron-down"></span></a>
+      						<ul class="menus4"><li><a href="send-to-student.php">Envoyer à un étudiant</a></li>
+							<li><a href="send-to-teacher.php">Envoyer à un enseignant</a></li>
       						</ul>
     					</li>
     				</ul>
@@ -115,7 +111,7 @@
 			<div class="content">
 				<div class="inner">
 					<div class="heading text-center">
-						<h3>Librarian control panel</h3>
+						<h3>Panneau du bibliothécaire</h3>
 					</div>
 					<div class="header-profile text-right">
 						<ul>
@@ -135,15 +131,15 @@
                                             ?><img src="<?php echo $lib["photo"]; ?>" alt=""> <?php
                                         }
                                         ?>
-										<p><?php echo $_SESSION["username"]; ?> - Librarian</p>
+										<p><?php echo $_SESSION["username"]; ?> — Bibliothécaire</p>
 									</li>
 									<li class="user-footer">
 										<ul>
 											<li>
-												<a href="profile.php">profile</a>
+												<a href="profile.php">Profil</a>
 											</li>
 											<li>
-												<a href="logout.php">logout</a>
+												<a href="logout.php">Déconnexion</a>
 											</li>
 										</ul>
 									</li>														

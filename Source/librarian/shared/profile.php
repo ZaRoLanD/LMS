@@ -19,7 +19,7 @@ if (isset($_POST["submit"])) {
         header("Location: profile.php?role=" . urlencode($role));
         exit;
     }
-    $upload_error = 'Only JPG, JPEG, PNG, GIF or WEBP images are allowed.';
+    $upload_error = 'Seules les images JPG, JPEG, PNG, GIF ou WEBP sont autorisées.';
 }
 
 $row5 = $user;
@@ -59,13 +59,13 @@ if (isset($_POST["update"])) {
 				<div class="row">
 					<div class="col-md-6">
 						<div class="left">
-							<p><span>dashboard</span><?php echo e($rcfg['panel']); ?></p>
+							<p><span>Tableau de bord</span><?php echo e($rcfg['panel']); ?></p>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="right text-right">
-							<a href="dashboard.php?role=<?php echo urlencode($role); ?>"><i class="fas fa-home"></i>home</a>
-							<span class="disabled">profile</span>
+							<a href="dashboard.php?role=<?php echo urlencode($role); ?>"><i class="fas fa-home"></i>Accueil</a>
+							<span class="disabled">Profil</span>
 						</div>
 					</div>
 				</div>
@@ -81,7 +81,7 @@ if (isset($_POST["update"])) {
 							<form action="" method="post" enctype="multipart/form-data">
 								<input type="file" name="image" class="modal-mt" id="image">
 								<div class="gap-30"></div>
-								<input type="submit" class="modal-mt btn btn-info" value="Upload Image" name="submit">
+								<input type="submit" class="modal-mt btn btn-info" value="Téléverser l'image" name="submit">
 							</form>
 							<?php if (!empty($upload_error)) { ?>
 								<div class="alert alert-warning mt-10"><?php echo e($upload_error); ?></div>
@@ -96,50 +96,50 @@ if (isset($_POST["update"])) {
                                     <input type="text" class="form-control custom" value="<?php echo e($idno); ?>" disabled />
                                 </div>
                                 <div class="form-group details-control">
-                                     <label for="username">Username:</label>
+                                     <label for="username">Nom d'utilisateur :</label>
                                     <input type="text" class="form-control custom" value="<?php echo e($username); ?>" disabled />
                                 </div>
                                 <div class="form-group details-control">
-                                    <label for="name" class="text-right">Name:</label>
+                                    <label for="name" class="text-right">Nom :</label>
                                     <input type="text" class="form-control custom" name="name" value="<?php echo e($name); ?>" />
                                 </div>
 <?php if ($role === 'student') { ?>
                                 <div class="form-group details-control">
-                                    <label for="sem" class="text-right">Semester:</label>
+                                    <label for="sem" class="text-right">Semestre :</label>
                                     <input type="text" class="form-control custom" value="<?php echo e($sem); ?>" />
                                 </div>
                                 <div class="form-group details-control">
-                                    <label for="session" class="text-right">Session:</label>
+                                    <label for="session" class="text-right">Session :</label>
                                     <input type="text" class="form-control custom" value="<?php echo e($session); ?>" />
                                 </div>
                                 <div class="form-group details-control">
-                                    <label for="dept" class="text-right">Departemt:</label>
+                                    <label for="dept" class="text-right">Département :</label>
                                     <input type="text" class="form-control custom" value="<?php echo e($dept); ?>" />
                                 </div>
 <?php } else { ?>
                                 <div class="form-group details-control">
-                                    <label for="lecturer" class="text-right">Lecturer:</label>
+                                    <label for="lecturer" class="text-right">Matière enseignée :</label>
                                     <input type="text" class="form-control custom" value="<?php echo e($lecturer); ?>" />
                                 </div>
 <?php } ?>
                                 <div class="form-group details-control">
-                                     <label for="email">Email:</label>
+                                     <label for="email">E-mail :</label>
                                     <input type="text" class="form-control custom" value="<?php echo e($email); ?>" disabled/>
                                 </div>
                                 <div class="form-group details-control">
-                                     <label for="phone">Phone No:</label>
+                                     <label for="phone">Téléphone :</label>
                                     <input type="text" class="form-control custom" name="phone" value="<?php echo e($phone); ?>" />
                                 </div>
                                 <div class="form-group details-control">
-                                    <label for="address">Address:</label>
+                                    <label for="address">Adresse :</label>
                                      <input type="text" class="form-control custom" name="address" value="<?php echo e($address); ?>" />
                                 </div>
                                 <div class="form-group details-control">
-                                    <label for="utype">User Type:</label>
-                                     <input type="text" class="form-control custom" value="<?php echo e($utype); ?>" disabled="" />
+                                    <label for="utype">Type d'utilisateur :</label>
+                                     <input type="text" class="form-control custom" value="<?php echo e(lms_role_label($utype)); ?>" disabled="" />
                                 </div>
                                 <div class="text-right mt-20">
-                                    <input type="submit" value="Save" class="btn btn-info" name="update">
+                                    <input type="submit" value="Enregistrer" class="btn btn-info" name="update">
                                 </div>
 							</form>
 						</div>

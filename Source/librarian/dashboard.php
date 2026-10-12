@@ -18,13 +18,13 @@
 				<div class="row">
 					<div class="col-md-6">
 						<div class="left">
-							<p><span>dashboard</span>Control panel</p>
+							<p><span>Tableau de bord</span>Panneau de contrôle</p>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="right text-right">
-							<a href="dashboard.php"><i class="fas fa-home"></i>home</a>
-							<span class="disabled">dashboard</span>
+							<a href="dashboard.php"><i class="fas fa-home"></i>Accueil</a>
+							<span class="disabled">tableau de bord</span>
 						</div>
 					</div>
 				</div>
@@ -41,7 +41,7 @@
                                          echo $count;
                                     ?>
                                     </span></h3>
-								<h4><a href="#">Members</a></h4>
+								<h4><a href="#">Membres</a></h4>
 							</div>
 						</div>
 					</div>
@@ -57,7 +57,7 @@
                                          echo $count;
                                     ?>
                                     </span></h3>
-								<h4><a href="issued-books.php">Issued books</a></h4>
+								<h4><a href="issued-books.php">Livres prêtés</a></h4>
 							</div>
 						</div>
 					</div>
@@ -73,7 +73,7 @@
                                          echo $count;
                                     ?>
                                     </span></h3>
-								<h4><a href="display-books.php">books</a></h4>
+								<h4><a href="display-books.php">Livres</a></h4>
 							</div>
 						</div>
 					</div>
@@ -89,7 +89,7 @@
                                          echo $count;
                                     ?>
                                     </span></h3>
-								<h4><a href="fine.php">fine</a></h4>
+								<h4><a href="fine.php">Amendes</a></h4>
 							</div>
 						</div>
 					</div>
@@ -99,7 +99,7 @@
 								<i class="fas fa-book"></i>
 							</div>
 							<div class="text">
-								<h4 class="mt-20"><a href="display-books.php">Manage Book</a></h4>
+								<h4 class="mt-20"><a href="display-books.php">Gérer les livres</a></h4>
 							</div>
 						</div>
 					</div>
@@ -109,7 +109,7 @@
 								<i class="fas fa-user"></i>
 							</div>
 							<div class="text">
-								<h4 class="mt-20"><a href="add-student.php">Manage User</a></h4>
+								<h4 class="mt-20"><a href="add-student.php">Gérer les utilisateurs</a></h4>
 							</div>
 						</div>
 					</div>
@@ -119,7 +119,7 @@
 								<i class="fab fa-staylinked"></i>
 							</div>
 							<div class="text">
-								<h4 class="mt-20"><a href="status.php">Status</a></h4>
+								<h4 class="mt-20"><a href="status.php">Statuts</a></h4>
 							</div>
 						</div>
 					</div>
@@ -129,7 +129,7 @@
 								<i class="fas fa-book"></i>
 							</div>
 							<div class="text">
-								<h4 class="mt-10"><a href="requested-books.php">Requested Books</a></h4>
+								<h4 class="mt-10"><a href="requested-books.php">Demandes de livres</a></h4>
 							</div>
 						</div>
 					</div>

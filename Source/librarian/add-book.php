@@ -18,13 +18,13 @@
 				<div class="row">
 					<div class="col-md-6">
 						<div class="left">
-							<p><span>dashboard</span>Control panel</p>
+							<p><span>Tableau de bord</span>Panneau de contrôle</p>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="right text-right">
-							<a href="dashboard.php"><i class="fas fa-home"></i>home</a>
-							<span class="disabled">add book</span>
+							<a href="dashboard.php"><i class="fas fa-home"></i>Accueil</a>
+							<span class="disabled">Ajouter un livre</span>
 						</div>
 					</div>
 				</div>
@@ -33,54 +33,54 @@
                         <table class="table table-bordered">
                             <tr>
                                 <td>
-                                   <input type="text" class="form-control" name="booksname" placeholder="Books name" required=""> 
+                                   <input type="text" class="form-control" name="booksname" placeholder="Titre du livre" required=""> 
                                 </td>
                             </tr>
                             <tr>
                                 <td>
-                                    Books image
+                                    Image du livre
                                     <input type="file" class="form-control" name="f1" required="">
                                 </td>
                             </tr>
                              <tr>
                                 <td>
-                                    Books file
+                                    Fichier du livre
                                     <input type="file" class="form-control" name="file" required="">
                                 </td>
                             </tr>
                             <tr>
                                 <td>
-                                    <input type="text" class="form-control" name="bauthorname" placeholder="Books author name" required="">
+                                    <input type="text" class="form-control" name="bauthorname" placeholder="Nom de l'auteur" required="">
                                 </td>
                             </tr>
                             <tr>
                                 <td>
-                                    <input type="text" class="form-control" name="bpubname" placeholder="Books publication name" required="">
+                                    <input type="text" class="form-control" name="bpubname" placeholder="Nom de la publication" required="">
                                 </td>
                             </tr>
                             <tr>
                                 <td>
-                                    <input type="text" class="form-control" name="bpurcdate" placeholder="Books purchase date" required="">
+                                    <input type="text" class="form-control" name="bpurcdate" placeholder="Date d'achat (jj/mm/aaaa)" required="">
                                 </td>
                             </tr>
                             <tr>
                                 <td>
-                                    <input type="text" class="form-control" name="bprice" placeholder="Books price" required="">
+                                    <input type="text" class="form-control" name="bprice" placeholder="Prix" required="">
                                 </td>
                             </tr>
                             <tr>
                                 <td>
-                                    <input type="text" class="form-control" name="bquantity" placeholder="Books quantity" required="">
+                                    <input type="text" class="form-control" name="bquantity" placeholder="Quantité" required="">
                                 </td>
                             </tr>
                             <tr>
                                 <td>
-                                    <input type="text" class="form-control" name="bavailability" placeholder="Books availability" required="">
+                                    <input type="text" class="form-control" name="bavailability" placeholder="Disponibilité" required="">
                                 </td>
                             </tr>
                         </table>
                         <div class="submit mt-20">
-                        	<input type="submit" name="submit" class="btn btn-info submit" value="Add Book">
+                        	<input type="submit" name="submit" class="btn btn-info submit" value="Ajouter le livre">
                         </div>
                 	</form>
 				</div>				
@@ -99,8 +99,8 @@
                 if ($imagepath === null || $filepath === null) {
                     ?>
                         <div class="alert alert-danger col-lg-6 col-lg-push-3">
-                            <strong style="color:#333">Upload refused!</strong>
-                            <span style="color: red;font-weight: bold; ">Books image must be JPG/JPEG/PNG/GIF/WEBP and books file must be PDF/EPUB.</span>
+                            <strong style="color:#333">Téléversement refusé !</strong>
+                            <span style="color: red;font-weight: bold; ">L'image doit être au format JPG/JPEG/PNG/GIF/WEBP et le fichier au format PDF/EPUB.</span>
                         </div>
                     <?php
                 } else {

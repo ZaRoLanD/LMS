@@ -151,6 +151,43 @@ function lms_current_librarian()
     );
 }
 
+/** French label for a `users.role` enum value. */
+function lms_role_label($role)
+{
+    $labels = array(
+        'librarian' => 'Bibliothécaire',
+        'student'   => 'Étudiant',
+        'teacher'   => 'Enseignant',
+    );
+
+    return isset($labels[$role]) ? $labels[$role] : (string) $role;
+}
+
+/** French label for a `users.status` enum value. */
+function lms_status_label($status)
+{
+    $labels = array(
+        'pending'  => 'En attente',
+        'active'   => 'Actif',
+        'rejected' => 'Rejeté',
+    );
+
+    return isset($labels[$status]) ? $labels[$status] : (string) $status;
+}
+
+/** Format a Y-m-d date as d/m/Y (French display); pass through other values. */
+function lms_date_fr($value)
+{
+    $value = trim((string) $value);
+    if ($value === '' || $value === '0000-00-00') {
+        return $value === '0000-00-00' ? '' : $value;
+    }
+
+    $ts = strtotime($value);
+
+    return $ts === false ? $value : date('d/m/Y', $ts);
+}
+
 /* -----------------------------------------------------------------
  * Secure file uploads (extension whitelist + real MIME type)
  * ----------------------------------------------------------------- */

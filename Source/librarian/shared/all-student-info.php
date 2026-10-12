@@ -24,13 +24,13 @@ $res = q_all(
 				<div class="row">
 					<div class="col-md-6">
 						<div class="left">
-							<p><span>dashboard</span><?php echo e($rcfg['panel']); ?></p>
+							<p><span>Tableau de bord</span><?php echo e($rcfg['panel']); ?></p>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="right text-right">
-							<a href="dashboard.php?role=<?php echo urlencode($role); ?>"><i class="fas fa-home"></i>home</a>
-							<span class="disabled">all student info</span>
+							<a href="dashboard.php?role=<?php echo urlencode($role); ?>"><i class="fas fa-home"></i>Accueil</a>
+							<span class="disabled">Tous les étudiants</span>
 						</div>
 					</div>
 				</div>
@@ -42,15 +42,15 @@ $res = q_all(
 							<table id="dtBasicExample" class="table table-striped table-dark text-center">
 								<thead>
 									<tr>
-										<th>Reg No</th>
-										<th>Name</th>
-										<th>Username</th>
-										<th>Semester</th>
-										<th>Dept</th>
+										<th>Matricule</th>
+										<th>Nom</th>
+										<th>Nom d'utilisateur</th>
+										<th>Semestre</th>
+										<th>Département</th>
 										<th>Session</th>
-										<th>Email</th>
-										<th>Phone</th>
-										<th>Address</th>
+										<th>E-mail</th>
+										<th>Téléphone</th>
+										<th>Adresse</th>
 									</tr>
 								</thead>
 								<tbody>                                    <?php foreach ($res as $row) {

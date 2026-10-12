@@ -17,13 +17,13 @@
 				<div class="row">
 					<div class="col-md-6">
 						<div class="left">
-							<p><span>dashboard</span>Control panel</p>
+							<p><span>Tableau de bord</span>Panneau de contrôle</p>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="right text-right">
-							<a href="dashboard.php"><i class="fas fa-home"></i>home</a>
-							<span class="disabled">return book</span>
+							<a href="dashboard.php"><i class="fas fa-home"></i>Accueil</a>
+							<span class="disabled">Retour de livre</span>
 						</div>
 					</div>
 				</div>
@@ -39,7 +39,7 @@
                                    </select>
                                </td>
                                <td>
-                                   <input type="submit" name="submit1" class="btn btn-info" value="Search">
+                                   <input type="submit" name="submit1" class="btn btn-info" value="Rechercher">
                                </td>
                            </tr>
                        </table>
@@ -50,15 +50,15 @@
 								<table class="table  table-striped table-dark text-center">
 									<thead>
 										<tr>
-											<th>Id No</th>
-											<th>Name</th>
-											<th>Username</th>
-											<th>Dept</th>
-											<th>Book Name</th>
-											<th>Issue Date</th>
-											<th>Email</th>
-											<th>Phone</th>
-											<th>Return Book</th>
+											<th>Matricule</th>
+											<th>Nom</th>
+											<th>Nom d'utilisateur</th>
+											<th>Département</th>
+											<th>Titre</th>
+											<th>Date de prêt</th>
+											<th>E-mail</th>
+											<th>Téléphone</th>
+											<th>Retour</th>
 										</tr>
 									</thead>
 									<tbody>
@@ -71,7 +71,7 @@
 											<td>22/03/19</td>
 											<td>mamun@gmail.com</td>
 											<td>01721585268</td>
-											<td ><a href="return.php">Return book</a></td>
+											<td ><a href="return.php">Retourner</a></td>
 										</tr>
 										<tr>
 											<td>1001</td>
@@ -82,7 +82,7 @@
 											<td>22/03/19</td>
 											<td>mamun@gmail.com</td>
 											<td>01721585268</td>
-											<td><a href="return.php">Return book</a></td>
+											<td><a href="return.php">Retourner</a></td>
 										</tr>
 										<tr>
 											<td>1001</td>
@@ -93,7 +93,7 @@
 											<td>22/03/19</td>
 											<td>mamun@gmail.com</td>
 											<td>01721585268</td>
-											<td><a href="return.php">Return book</a></td>
+											<td><a href="return.php">Retourner</a></td>
 										</tr>
 									</tbody>
 								</table>

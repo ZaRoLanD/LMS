@@ -18,13 +18,13 @@
 				<div class="row">
 					<div class="col-md-6">
 						<div class="left">
-							<p><span>dashboard</span>Control panel</p>
+							<p><span>Tableau de bord</span>Panneau de contrôle</p>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="right text-right">
-							<a href="dashboard.php"><i class="fas fa-home"></i>home</a>
-							<span class="disabled">all teacher info</span>
+							<a href="dashboard.php"><i class="fas fa-home"></i>Accueil</a>
+							<span class="disabled">Tous les enseignants</span>
 						</div>
 					</div>
 				</div>
@@ -35,13 +35,13 @@
                                 <table id="dtBasicExample" class="table table-striped table-dark text-center">
                                     <thead>
                                          <tr>
-                                             <th>Id No</th>
-                                             <th>Name</th>
-                                             <th>Username</th>
-                                             <th>Lecturer</th>
-                                             <th>Email</th>
-                                             <th>Phone</th>
-                                             <th>Address</th>
+                                             <th>Matricule</th>
+                                             <th>Nom</th>
+                                             <th>Nom d'utilisateur</th>
+                                             <th>Enseigne</th>
+                                             <th>E-mail</th>
+                                             <th>Téléphone</th>
+                                             <th>Adresse</th>
                                          </tr>
                                     </thead>
                                     <tbody>       

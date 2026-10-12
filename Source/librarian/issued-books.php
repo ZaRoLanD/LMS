@@ -18,13 +18,13 @@
 				<div class="row">
 					<div class="col-md-6">
 						<div class="left">
-							<p><span>dashboard</span>Control panel</p>
+							<p><span>Tableau de bord</span>Panneau de contrôle</p>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="right text-right">
-							<a href="dashboard.php"><i class="fas fa-home"></i>home</a>
-							<span class="disabled">issued books</span>
+							<a href="dashboard.php"><i class="fas fa-home"></i>Accueil</a>
+							<span class="disabled">Livres prêtés</span>
 						</div>
 					</div>
 				</div>
@@ -35,14 +35,14 @@
                                   <table id="dtBasicExample" class="table table-striped table-dark text-center">
                                        <thead>
                                             <tr>
-                                                <th>Books Name</th>
-                                                <th>Issue Date</th>
-                                                <th>Return Date</th>
-                                                <th>User Type</th>
-                                                <th>Name</th>
-                                                <th>Username</th>
-                                                <th>Email</th>
-                                                <th>Return Book</th>
+                                                <th>Titre</th>
+                                                <th>Date de prêt</th>
+                                                <th>Date de retour</th>
+                                                <th>Type d'utilisateur</th>
+                                                <th>Nom</th>
+                                                <th>Nom d'utilisateur</th>
+                                                <th>E-mail</th>
+                                                <th>Retour</th>
                                             </tr>
                                        </thead>
                                         <tbody>
@@ -58,7 +58,7 @@
                                                     echo "<td>"; echo e($row["book_title"]); echo "</td>";
                                                     echo "<td>"; echo e($row["issue_date"]); echo "</td>";
                                                     echo "<td>"; echo e($row["due_date"]); echo "</td>";
-                                                    echo "<td>"; echo e($row["role"]); echo "</td>";
+                                                    echo "<td>"; echo e(lms_role_label($row["role"])); echo "</td>";
                                                     echo "<td>"; echo e($row["name"]); echo "</td>";
                                                     echo "<td>"; echo e($row["username"]); echo "</td>";
                                                     echo "<td>"; echo e($row["email"]); echo "</td>";

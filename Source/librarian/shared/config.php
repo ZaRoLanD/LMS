@@ -20,22 +20,22 @@ if (!function_exists('lms_user_roles')) {
             // Since the unified-schema cutover every account lives in the
             // single `users` table (role column) and every loan in `book_loans`.
             'student' => array(
-                'label'        => 'Student',
-                'panel'        => 'User panel',
+                'label'        => 'Étudiant',
+                'panel'        => 'Espace utilisateur',
                 'session_key'  => 'student',      // legacy session key, kept for compatibility
                 'role_value'   => 'student',
                 'profile_join' => 'student_profiles',
                 'id_field'     => 'regno',        // student_profiles.regno
-                'id_label'     => 'Reg No',
+                'id_label'     => 'Matricule',
             ),
             'teacher' => array(
-                'label'        => 'Teacher',
-                'panel'        => 'User panel',
+                'label'        => 'Enseignant',
+                'panel'        => 'Espace utilisateur',
                 'session_key'  => 'teacher',      // legacy session key, kept for compatibility
                 'role_value'   => 'teacher',
                 'profile_join' => 'teacher_profiles',
                 'id_field'     => 'idno',         // teacher_profiles.idno
-                'id_label'     => 'Id No',
+                'id_label'     => 'Matricule',
             ),
         );
     }

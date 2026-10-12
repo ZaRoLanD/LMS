@@ -32,10 +32,10 @@ if (isset($_POST["login"])) {
 }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Library Management System</title>
+    <title>LMS — Système de Gestion de Bibliothèque</title>
     <link rel="stylesheet" href="inc/css/bootstrap.min.css">
     <link rel="stylesheet" href="inc/css/fontawesome-all.min.css">
     <link rel="stylesheet" href="inc/css/pro1.css">
@@ -72,41 +72,41 @@ if (isset($_POST["login"])) {
 <div class="login registration">
     <div class="wrapper">
         <div class="reg-header text-center">
-            <h2>Library management system</h2>
+            <h2>Système de Gestion de Bibliothèque</h2>
             <div class="gap-40"></div>
             <div class="role-switch text-center">
-                <a href="index.php?role=student" style="color:#fff;<?php echo $role === 'student' ? 'font-weight:bold;text-decoration:underline;' : ''; ?>">Student login</a>
+                <a href="index.php?role=student" style="color:#fff;<?php echo $role === 'student' ? 'font-weight:bold;text-decoration:underline;' : ''; ?>">Connexion étudiant</a>
                 &nbsp;|&nbsp;
-                <a href="index.php?role=teacher" style="color:#fff;<?php echo $role === 'teacher' ? 'font-weight:bold;text-decoration:underline;' : ''; ?>">Teacher login</a>
+                <a href="index.php?role=teacher" style="color:#fff;<?php echo $role === 'teacher' ? 'font-weight:bold;text-decoration:underline;' : ''; ?>">Connexion enseignant</a>
             </div>
         </div>
         <div class="gap-30"></div>
         <div class="login-content">
             <div class="login-body">
-                <h4><?php echo e($rcfg['label']); ?> Login Form</h4>
+                <h4>Connexion — <?php echo e($rcfg['label']); ?></h4>
                 <form action="" method="post">
                     <div class="mb-20">
-                        <input type="text" name="username" class="form-control" placeholder="Username" required=""/>
+                        <input type="text" name="username" class="form-control" placeholder="Nom d'utilisateur" required=""/>
                     </div>
                     <div class="mb-20">
-                        <input type="password" name="password" class="form-control" placeholder="Password" required=""/>
+                        <input type="password" name="password" class="form-control" placeholder="Mot de passe" required=""/>
                     </div>
                     <div class="mb-20">
-                        <input class="btn btn-info submit" type="submit" name="login" value="Login">
-                        <a class="reset_pass" href="lost-password.php?role=<?php echo urlencode($role); ?>">Lost your password?</a>
+                        <input class="btn btn-info submit" type="submit" name="login" value="Se connecter">
+                        <a class="reset_pass" href="lost-password.php?role=<?php echo urlencode($role); ?>">Mot de passe oublié ?</a>
                     </div>
                 </form>
             </div>
             <div class="login-footer text-center">
                 <div class="separator">
-                    <p class="change_link">New to site?
-                        <a href="registration.php?role=<?php echo urlencode($role); ?>" class="text-right"> Create Account </a>
+                    <p class="change_link">Nouveau sur le site ?
+                        <a href="registration.php?role=<?php echo urlencode($role); ?>" class="text-right"> Créer un compte </a>
                     </p>
                 </div>
             </div>
             <?php if (!empty($login_error)) { ?>
                 <div class="alert alert-warning">
-                    <strong style="color:#333">Invalid!</strong> <span style="color: red;font-weight: bold; ">Username Or Password.</span>
+                    <strong style="color:#333">Échec !</strong> <span style="color: red;font-weight: bold; ">Nom d'utilisateur ou mot de passe incorrect.</span>
                 </div>
             <?php } ?>
         </div>
@@ -114,7 +114,7 @@ if (isset($_POST["login"])) {
 </div>
 
     <div class="footer text-center">
-        <p>&copy; All rights reserved utter pompously</p>
+        <p>&copy; Tous droits réservés</p>
     </div>
 
     <script src="inc/js/jquery-2.2.4.min.js"></script>

@@ -28,23 +28,23 @@ $rows = q_all(
 				<div class="row">
 					<div class="col-md-6">
 						<div class="left">
-							<p><span>dashboard</span><?php echo e($rcfg['panel']); ?></p>
+							<p><span>Tableau de bord</span><?php echo e($rcfg['panel']); ?></p>
 						</div>
 					</div>
 					<div class="col-md-6">
 						<div class="right text-right">
-							<a href="dashboard.php?role=<?php echo urlencode($role); ?>"><i class="fas fa-home"></i>home</a>
-							<span class="disabled">notifications</span>
+							<a href="dashboard.php?role=<?php echo urlencode($role); ?>"><i class="fas fa-home"></i>Accueil</a>
+							<span class="disabled">Notifications</span>
 						</div>
 					</div>
                 </div>
                 <div class="col-md-12">
                     <table class="table table-bordered text-center table-striped">
                         <tr>
-                            <th>Librarian name</th>
-                            <th>Title</th>
+                            <th>Bibliothécaire</th>
+                            <th>Titre</th>
                             <th>Message</th>
-                            <th>Time</th>
+                            <th>Date</th>
                         </tr>
                         <?php foreach ($rows as $row) {
                                  echo "<tr>";

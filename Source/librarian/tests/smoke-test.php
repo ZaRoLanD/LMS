@@ -73,7 +73,7 @@ require_once __DIR__ . '/../inc/db.php';
  * ------------------------------------------------------------------ */
 
 list($code, $body) = pg("$base/login.php");
-check('librarian login page', $code === 200 && strpos($body, 'Librarian Login') !== false, "code=$code");
+check('librarian login page', $code === 200 && strpos($body, 'Connexion — Bibliothécaire') !== false, "code=$code");
 
 pg("$base/login.php", array('login' => '1', 'username' => 'admin', 'password' => 'admin'));
 
@@ -99,17 +99,17 @@ list($code, $body) = pg("$base/status.php");
 check('status page lists 11 members', $code === 200 && substr_count($body, 'approve.php?id=') === 22, "code=$code");
 
 list($code, $body) = pg("$base/requested-books.php");
-check('requested-books lists 4', $code === 200 && substr_count($body, 'target="_blank">View</a>') === 4, "code=$code");
+check('requested-books lists 4', $code === 200 && substr_count($body, 'target="_blank">Voir</a>') === 4, "code=$code");
 
 list($code, $body) = pg("$base/student-issue-book.php");
-check('student-issue-book form', $code === 200 && strpos($body, 'student issue book') !== false, "code=$code");
+check('student-issue-book form', $code === 200 && strpos($body, 'Prêter à un étudiant') !== false, "code=$code");
 
 /* ------------------------------------------------------------------
  * Shared portal (student + teacher)
  * ------------------------------------------------------------------ */
 
 list($code, $body) = pg("$base/shared/index.php?role=student");
-check('student login page', $code === 200 && strpos($body, 'Student Login Form') !== false, "code=$code");
+check('student login page', $code === 200 && strpos($body, 'Connexion — Étudiant') !== false, "code=$code");
 
 pg("$base/shared/index.php?role=student", array('login' => '1', 'username' => 'mamun22', 'password' => '123456'));
 
@@ -120,7 +120,7 @@ list($code, $body) = pg("$base/shared/books.php?role=student");
 check('student books page', $code === 200 && strpos($body, 'Digital Image Processing') !== false, "code=$code");
 
 list($code, $body) = pg("$base/shared/dashboard.php?role=student");
-check('student dashboard', $code === 200 && strpos($body, 'User panel') !== false, "code=$code");
+check('student dashboard', $code === 200 && strpos($body, 'Espace utilisateur') !== false, "code=$code");
 
 list($code, $body) = pg("$base/shared/notifications.php?role=student");
 check('student notifications', $code === 200, "code=$code");
@@ -132,7 +132,7 @@ pg("$base/shared/index.php?role=teacher", array('login' => '1', 'username' => 's
 
 list($code, $body) = pg("$base/shared/my-issued-books.php?role=teacher");
 check('teacher my-issued-books (empty table, no error)', $code === 200
-    && strpos($body, 'my issued books') !== false
+    && strpos($body, 'Mes emprunts') !== false
     && strpos($body, 'Fatal') === false, "code=$code");
 
 /* ------------------------------------------------------------------

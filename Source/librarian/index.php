@@ -3,10 +3,10 @@
     include 'inc/connection.php';
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Library Management System</title>
+    <title>LMS — Système de Gestion de Bibliothèque</title>
     <link rel="stylesheet" href="inc/css/bootstrap.min.css">
     <link rel="stylesheet" href="inc/css/fontawesome-all.min.css">
     <link rel="stylesheet" href="inc/css/pro1.css">
@@ -43,23 +43,23 @@
     <div class="login registration">
         <div class="wrapper">
             <div class="reg-header text-center">
-                <h2>Library management system</h2>
+                <h2>Système de Gestion de Bibliothèque</h2>
                 <div class="gap-30"></div>
                 <div class="gap-30"></div>
             </div>
             <div class="gap-30"></div>
             <div class="login-content">
                 <div class="login-body">
-                    <h4>Librarian Login Form</h4>
+                    <h4>Connexion — Bibliothécaire</h4>
                     <form action="" method="post">
                         <div class="mb-20">
-                            <input type="text" name="username" class="form-control" placeholder="Username" required=""/>
+                            <input type="text" name="username" class="form-control" placeholder="Nom d'utilisateur" required=""/>
                         </div>
                         <div class="mb-20">
-                            <input type="password" name="password" class="form-control" placeholder="Password" required=""/>
+                            <input type="password" name="password" class="form-control" placeholder="Mot de passe" required=""/>
                         </div>
                         <div class="mb-20">
-                            <input class="btn btn-info submit" type="submit" name="login" value="Login">
+                            <input class="btn btn-info submit" type="submit" name="login" value="Se connecter">
                             
                         </div>
                     </form>
@@ -72,7 +72,7 @@
                         if (!$row || !lms_verify_password($_POST["password"], $row["password"])) {
                         ?>
                         <div class="alert alert-warning">
-                            <strong style="color:#333">Invalid!</strong> <span style="color: red;font-weight: bold; ">Username Or Password.</span>
+                            <strong style="color:#333">Échec !</strong> <span style="color: red;font-weight: bold; ">Nom d'utilisateur ou mot de passe incorrect.</span>
                         </div>
                     <?php
                     }
@@ -93,7 +93,7 @@
         </div>
     </div>
     <div class="footer text-center">
-        <p>&copy; All rights reserved utter pompously</p>
+        <p>&copy; Tous droits réservés</p>
     </div>
 
 <script src="inc/js/jquery-2.2.4.min.js"></script>

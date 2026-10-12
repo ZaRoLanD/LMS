@@ -18,7 +18,7 @@ if (isset($_GET['vkey'])) {
         header('location: verification.php');
         exit;
     }
-    echo "This account is invalid or already verified.";
+    echo "Ce compte est invalide ou déjà vérifié.";
     exit;
 }
-die("Something went wrong");
+die("Une erreur est survenue");
