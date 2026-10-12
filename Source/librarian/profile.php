@@ -33,7 +33,7 @@
 						<div class="col-md-3">
 							<div class="photo">                            <?php
                                     if ($lib) {
-                                        ?><img src="<?php echo $lib["photo"]; ?> " height="" width="" alt="Photo de profil"></a> <?php
+                                        echo lms_avatar($lib["name"], 'lms-avatar-profile');
                                     }
                                 ?>
 							</div>

@@ -5,3 +5,4 @@
  */
 
 require_once dirname(__DIR__, 2) . '/inc/db.php';
+require_once dirname(__DIR__, 2) . '/inc/lms-avatar.php';

@@ -1,0 +1,78 @@
+/*
+ * Avatar « initiale » — cercle coloré avec la première lettre du nom,
+ * affiché partout où une photo de profil était utilisée auparavant.
+ */
+
+.lms-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: #fff;
+    font-family: 'Plus Jakarta Sans', Montserrat, sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1;
+    letter-spacing: .5px;
+    user-select: none;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+/* Avatar de la barre latérale (remplace la photo 85 px). */
+.lms-avatar-sidebar {
+    width: 85px;
+    height: 85px;
+    font-size: 34px;
+    padding: 4px;
+}
+
+/* Avatar dans le menu déroulant du compte (grand, centré). */
+.lms-avatar-dropdown {
+    width: 90px;
+    height: 90px;
+    font-size: 36px;
+    margin: 10px auto 6px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+}
+
+/* Avatar sur la page Profil (remplace la photo 250 px × 300 px). */
+.lms-avatar-profile {
+    width: 250px;
+    height: 250px;
+    font-size: 96px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .15);
+}
+
+/* Mode sombre : léger liseré pour détacher l'avatar du fond. */
+[data-lms-theme="dark"] .lms-avatar {
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .22);
+}
+
+[data-lms-theme="dark"] .lms-avatar-profile {
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .22),
+                0 6px 20px rgba(0, 0, 0, .35);
+}
+
+/* La feuille fournie par le portail partagé cible aussi .photo img —
+   neutralise les dimensions héritées quand un avatar est affiché. */
+.photo .lms-avatar,
+.profile-content .photo .lms-avatar,
+.main-content .left-sidebar .profile .lms-avatar {
+    max-width: none;
+    width: inherit;
+    height: inherit;
+}
+
+.main-content .left-sidebar .profile .lms-avatar {
+    width: 85px;
+    height: 85px;
+}
+
+.profile-content .photo .lms-avatar {
+    width: 250px;
+    height: 250px;
+}

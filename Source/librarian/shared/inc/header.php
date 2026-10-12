@@ -35,6 +35,7 @@ $user_row = $user;
 	<link rel="stylesheet" href="inc/css/datatables.min.css">
 	<link rel="stylesheet" href="inc/css/pro1.css">
 	<link rel="stylesheet" href="inc/css/lms-modern.css">
+	<link rel="stylesheet" href="inc/css/lms-avatar.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -58,9 +59,9 @@ $user_row = $user;
 				<div class="gap-40"></div>
 				<div class="profile">
 					<div class="profile-pic">
-						<?php if ($user_row) { ?>
-							<img src="<?php echo e($user_row["photo"]); ?>" alt="profile" class="rounded-circle">
-						<?php } ?>
+						<?php if ($user_row) {
+							echo lms_avatar($user_row["name"], 'lms-avatar-sidebar');
+						} ?>
 					</div>
 					<div class="profile-info text-center">
 						<span>Bienvenue !</span>
@@ -106,10 +107,10 @@ $user_row = $user;
 								<span class="count" onclick="window.location='notifications.php?role=<?php echo urlencode($role); ?>'"><b><?php echo $not; ?></b></span>
 							</li>
 							<li class="dropdown">
-								 <a href="" class="dropdown-toggle" data-toggle="dropdown"><img src="<?php echo e($user_row ? $user_row["photo"] : ''); ?>" alt=""><span><?php echo e($me); ?></span></a>
+								 <a href="" class="dropdown-toggle" data-toggle="dropdown"><?php echo lms_avatar($user_row ? $user_row["name"] : $me, 'lms-avatar-header'); ?><span><?php echo e($me); ?></span></a>
 								<ul class="dropdown-menu">
 									<li class="user-header text-center">
-										<img src="<?php echo e($user_row ? $user_row["photo"] : ''); ?>" alt="">
+										<?php echo lms_avatar($user_row ? $user_row["name"] : $me, 'lms-avatar-dropdown'); ?>
 										<p><?php echo e($me); ?> - <?php echo e($rcfg['label']); ?></p>
 									</li>
 									<li class="user-footer">

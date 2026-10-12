@@ -72,10 +72,9 @@ if (isset($_POST["update"])) {
 			</div>
 			<div class="profile-content">
 				<div class="row">
-					<div class="col-md-3">
-						<div class="photo">
-							<img src="<?php echo e($photo); ?>" alt="profile">
-						</div>
+					<div class="col-md-3">							<div class="photo">
+								<?php echo lms_avatar($name, 'lms-avatar-profile'); ?>
+							</div>
 						<div class="uploadPhoto">
 							<div class="gap-30"></div>
 							<form action="" method="post" enctype="multipart/form-data">

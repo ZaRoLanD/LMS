@@ -16,6 +16,7 @@
 	<link rel="stylesheet" href="inc/css/datatables.min.css">
 	<link rel="stylesheet" href="inc/css/pro1.css">
 	<link rel="stylesheet" href="inc/css/lms-modern.css">
+	<link rel="stylesheet" href="inc/css/lms-avatar.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -41,7 +42,7 @@
 					<div class="profile-pic">
                         <?php
                             if ($lib) {
-                                ?><img src="<?php echo $lib["photo"]; ?> " height="" width="" alt="Photo de profil" class="rounded-circle"></a> <?php
+                                echo lms_avatar($lib["name"], 'lms-avatar-sidebar');
                             }
                         ?>
 					</div>
@@ -122,13 +123,15 @@
 							<li class="dropdown">
                                 <?php
                                      if ($lib) {
-                                         ?><a href="" class="dropdown-toggle" data-toggle="dropdown"><img src="<?php echo $lib["photo"]; ?>" alt=""><span><?php echo $_SESSION["username"]; ?></span></a> <?php
+                                         echo '<a href="" class="dropdown-toggle" data-toggle="dropdown">'
+                                             . lms_avatar($lib["name"], 'lms-avatar-header')
+                                             . '<span>' . e($_SESSION["username"]) . '</span></a>';
                                      }
                                 ?>
 								<ul class="dropdown-menu">
 									<li class="user-header text-center">                                        <?php
                                         if ($lib) {
-                                            ?><img src="<?php echo $lib["photo"]; ?>" alt=""> <?php
+                                            echo lms_avatar($lib["name"], 'lms-avatar-dropdown');
                                         }
                                         ?>
 										<p><?php echo $_SESSION["username"]; ?> — Bibliothécaire</p>
