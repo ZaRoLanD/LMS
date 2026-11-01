@@ -6,7 +6,7 @@
     $to = "$email";
     $subject = "Confirmation de compte";
     $message = "Votre compte est approuvé. Vous pouvez maintenant vous connecter à votre compte.";
-    $headers = "From: parttimemail18@gmail.com";
+    $headers = "From: " . lms_mail_from();
     if(mail($to,$subject,$message,$headers)){
         echo "E-mail envoyé avec succès";
     }

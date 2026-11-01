@@ -32,6 +32,12 @@ produit par la migration : `users` (avec `student_profiles` /
 ce que vous soyez prêt à les retirer — le bloc `RENAME TABLE` en bas de
 `schema-modernization.sql` s'en charge.
 
+Les paramètres de connexion MySQL, l'URL publique et l'expéditeur des e-mails
+sont lus par `inc/config.php`. Les valeurs par défaut visent le poste local
+(`localhost`, base `project`, utilisateur `root` sans mot de passe) ; en
+production, copier `inc/config.local.example.php` en `inc/config.local.php` et
+renseigner les identifiants fournis par l'hébergeur (fichier ignoré par Git).
+
 Les mots de passe sont stockés sous forme de hachages bcrypt. Les mots de passe
 en clair hérités des anciennes versions sont vérifiés par comparaison à
 constante de temps puis re-hachés de façon transparente à chaque prochaine
@@ -49,6 +55,14 @@ Ouvrez ensuite <http://127.0.0.1:8080/> (panneau bibliothécaire, connexion
 par défaut `admin` / `admin` avec les données d'exemple) ou
 <http://127.0.0.1:8080/user/> (site public avec les portails étudiant et
 enseignant).
+
+## Déploiement sur cPanel
+
+`python tools/build-deploy.py` génère deux fichiers dans `dist/` :
+`lms-deploy.zip` (l'application, prête à extraire dans `public_html`) et
+`lms-database.sql` (base complète pour phpMyAdmin). La procédure détaillée —
+création de la base, import, configuration, SSL, numéros de vérification — est
+dans [DEPLOY-CPANEL.md](DEPLOY-CPANEL.md).
 
 ## Test de fumée
 

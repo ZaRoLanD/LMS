@@ -28,9 +28,7 @@ if (isset($_POST["reset-password"])) {
         $to       = $email;
         $subject  = "Mot de passe oublié";
         $message  = "Votre nouveau mot de passe est $newpass. Connectez-vous puis changez-le.";
-        $headers  = "From: parttimemail18@gmail.com \r\n";
-        $headers .= "MIME-Version: 1.0" . "\r\n";
-        $headers .= "Content-type: text/html; charset=UTF-8" . "\r\n";
+        $headers  = lms_mail_headers();
         mail($to, $subject, $message, $headers);
         header('location: index.php?role=' . urlencode($role));
         exit;

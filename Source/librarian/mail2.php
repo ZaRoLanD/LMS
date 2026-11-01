@@ -1,17 +1,26 @@
 <?php
+    /* Exemple d'envoi SMTP. Les identifiants viennent de inc/config.php
+     * (clés smtp_user / smtp_pass, ou variables LMS_SMTP_USER / LMS_SMTP_PASS) :
+     * aucun secret n'est stocké dans le code. */
+    require_once __DIR__ . '/inc/config.php';
     require "phpmailer/PHPMailerAutoload.php";
     $mail = new PHPMailer;
-    //$mail->isSMTP();                                      // Set mailer to use SMTP
-    $mail->Host = 'smtp.gmail.com';  // Specify main and backup SMTP servers
-    $mail->SMTPAuth = true;                               // Enable SMTP authentication
-    $mail->Username = 'parttimemail18@gmail.com';                 // SMTP username
-    $mail->Password = 'ItsSecret';                           // SMTP password
-    $mail->SMTPSecure = 'tls';                            // Enable TLS encryption, `ssl` also accepted
-    $mail->Port = 587;                                    // TCP port to connect to
 
-    $mail->setFrom('parttimemail18@gmail.com', 'mamun');
-    $mail->addAddress('mrmamunlgd@gmail.com');     // Add a recipient
-    $mail->addReplyTo('parttimemail18@gmail.com');
+    $smtp_user = (string) lms_setting('smtp_user', '');
+    $smtp_pass = (string) lms_setting('smtp_pass', '');
+    if ($smtp_user !== '') {
+        $mail->isSMTP();
+        $mail->Host       = lms_setting('smtp_host', 'smtp.gmail.com');
+        $mail->SMTPAuth   = true;
+        $mail->Username   = $smtp_user;
+        $mail->Password   = $smtp_pass;
+        $mail->SMTPSecure = 'tls';
+        $mail->Port       = (int) lms_setting('smtp_port', 587);
+    }
+
+    $mail->setFrom(lms_mail_from(), 'LMS');
+    $mail->addAddress(lms_mail_from());     // Destinataire de test
+    $mail->addReplyTo(lms_mail_from());
 
     $mail->isHTML(true);                                  // Set email format to HTML
 

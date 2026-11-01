@@ -5,7 +5,12 @@
  *
  * Every query in the app now goes through prepared statements; user input
  * is always passed via placeholders, never interpolated into the SQL.
+ *
+ * Connection settings come from inc/config.php (see inc/config.local.php for
+ * production credentials).
  */
+
+require_once __DIR__ . '/config.php';
 
 /** Return the shared PDO handle (lazily created). */
 function db()
@@ -13,14 +18,18 @@ function db()
     static $pdo = null;
 
     if ($pdo === null) {
+        $settings = lms_db_config();
+
         try {
-            $pdo = new PDO('mysql:host=localhost;dbname=project;charset=utf8mb4', 'root', '', array(
+            $pdo = new PDO($settings['dsn'], $settings['user'], $settings['pass'], array(
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES   => false,
             ));
         } catch (PDOException $ex) {
-            die('Could not connect: ' . htmlspecialchars($ex->getMessage()));
+            // Never leak credentials or the DSN to the browser.
+            error_log('LMS database connection failed: ' . $ex->getMessage());
+            die('Connexion à la base de données impossible. Vérifiez inc/config.local.php.');
         }
     }
 

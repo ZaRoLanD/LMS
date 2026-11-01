@@ -8,6 +8,12 @@ package-lock.json
 .freebuff/
 _notes/
 
+# Configuration de production (identifiants de la base, expéditeur)
+Source/librarian/inc/config.local.php
+
+# Paquet de déploiement généré
+/dist/
+
 # Logs et artefacts de test
 *.log
 Source/librarian/smoke-cookies*.txt

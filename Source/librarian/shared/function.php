@@ -108,13 +108,11 @@ if (isset($_POST["submit"])) {
         }
 
         if ($created) {
-            $verify_url = 'http://localhost/lms/Source/librarian/shared/verify.php?role=' . $role . '&vkey=' . $vkey;
+            $verify_url = lms_url('shared/verify.php?role=' . urlencode($role) . '&vkey=' . urlencode($vkey));
             $to         = $email;
             $subject    = "Vérification de votre e-mail";
             $message    = "<a href='$verify_url'>Vérifier mon e-mail</a>";
-            $headers    = "From: parttimemail18@gmail.com \r\n";
-            $headers   .= "MIME-Version: 1.0" . "\r\n";
-            $headers   .= "Content-type: text/html; charset=UTF-8" . "\r\n";
+            $headers    = lms_mail_headers();
             mail($to, $subject, $message, $headers);
 
             header('location: thankyou.php?role=' . urlencode($role));

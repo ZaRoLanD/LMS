@@ -47,10 +47,8 @@
 
             $to = "$email";
             $subject = "Vérification de votre e-mail";
-            $message = "<a href='http://localhost/lms/Source/librarian/shared/verify.php?role=teacher&vkey=$vkey'>Vérifier mon e-mail</a>";
-            $headers = "From: parttimemail18@gmail.com \r\n";
-            $headers.= "MIME-Version: 1.0". "\r\n";
-            $headers.= "Content-type: text/html; charset=UTF-8". "\r\n";
+            $message = "<a href='" . lms_url('shared/verify.php?role=teacher&vkey=' . urlencode($vkey)) . "'>Vérifier mon e-mail</a>";
+            $headers = lms_mail_headers();
             mail($to, $subject, $message,$headers);
 		}
 	}

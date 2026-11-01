@@ -1,0 +1,47 @@
+# LMS — configuration Apache pour l'hébergement (cPanel / Apache 2.4).
+# Ce fichier est versionné sous le nom .htaccess ; si votre serveur ne le
+# prend pas en compte (Nginx), reportez les règles dans le panneau d'hébergement.
+
+# Pas de listage de répertoire
+Options -Indexes
+DirectoryIndex index.php
+
+# Fichiers sensibles : configuration locale, connexion, dumps SQL, journaux.
+<FilesMatch "^(config\.local\.php|db\.php|connection\.php|server\.log|.*\.(sql|log|ini|bak|old|zip|sh|md))$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# En-têtes de sécurité de base.
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Les erreurs PHP ne doivent jamais s'afficher en production.
+<IfModule mod_php.c>
+    php_flag display_errors off
+    php_flag log_errors on
+</IfModule>
+
+# Compression et cache des ressources statiques.
+# AddOutputFilterByType dépend de mod_filter : les deux modules doivent être
+# présents, sinon Apache renvoie une erreur 500 sur tout le site.
+<IfModule mod_deflate.c>
+    <IfModule mod_filter.c>
+        AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+    </IfModule>
+</IfModule>
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/png "access plus 7 days"
+    ExpiresByType image/jpeg "access plus 7 days"
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+</IfModule>
