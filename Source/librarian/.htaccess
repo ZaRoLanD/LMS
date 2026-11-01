@@ -7,7 +7,7 @@ Options -Indexes
 DirectoryIndex index.php
 
 # Fichiers sensibles : configuration locale, connexion, dumps SQL, journaux.
-<FilesMatch "^(config\.local\.php|db\.php|connection\.php|server\.log|.*\.(sql|log|ini|bak|old|zip|sh|md))$">
+<FilesMatch "^(config\.local\.php|config\.php|db\.php|connection\.php|server\.log|.*\.(sql|log|ini|bak|old|zip|sh|md))$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>
