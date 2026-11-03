@@ -64,6 +64,19 @@ enseignant).
 création de la base, import, configuration, SSL, numéros de vérification — est
 dans [DEPLOY-CPANEL.md](DEPLOY-CPANEL.md).
 
+## Repartir d'une base vide
+
+Pour un site réel, les données de démonstration doivent disparaître :
+
+```bash
+php tools/lms-reset.php --admin=admin --email=admin@mon-domaine.com
+```
+
+Le script affiche un mot de passe fort (généré, affiché une seule fois) et
+écrit `dist/lms-reset.sql`, à importer dans la base après le dump. Il tronque
+toutes les tables, conserve le schéma et recrée un unique administrateur
+(`role = librarian`) avec un mot de passe bcrypt.
+
 ## Test de fumée
 
 `Source/librarian/tests/smoke-test.php` vérifie les deux portails face à la

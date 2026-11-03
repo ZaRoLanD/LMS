@@ -8,6 +8,7 @@ Procédure complète pour mettre le LMS en ligne sur un hébergement cPanel
 | --- | --- |
 | `dist/lms-deploy.zip` | Contenu de `Source/librarian` à la racine de l'archive (281 fichiers, ~65 Mo). |
 | `dist/lms-database.sql` | Base complète : données de démonstration + schéma unifié, prêt pour phpMyAdmin. |
+| `dist/lms-reset.sql` | Remise à zéro : vide toutes les tables et recrée **un seul administrateur** (généré par `php tools/lms-reset.php`). |
 
 > Les identifiants de production ne sont **jamais** dans le dépôt : ils vivent
 > dans `inc/config.local.php`, ignoré par Git.
@@ -28,6 +29,33 @@ Procédure complète pour mettre le LMS en ligne sur un hébergement cPanel
 3. Vérifier : la table `users` contient 13 lignes, `books` 6, `book_loans` 5.
    Le dump assouplit `sql_mode` en tête, sinon la date corrompue `02/0419` de
    `project.sql` ferait échouer l'import (erreur 1411).
+
+### 2 bis. Repartir d'une base vide (production)
+
+Le dump contient les données de démonstration (13 comptes, 6 livres, 5 prêts,
+11 amendes). Pour un site réel, les effacer immédiatement :
+
+```bash
+php tools/lms-reset.php --admin=admin --name="Bibliothécaire" --email=admin@mon-domaine.com
+```
+
+Le script affiche le mot de passe généré (une seule fois) et écrit
+`dist/lms-reset.sql`. L'importer de la même façon que le dump :
+
+1. phpMyAdmin → base sélectionnée → onglet **Importer** → `dist/lms-reset.sql`.
+2. Ou en ligne de commande : `mysql -u COMPTE_BASE -p COMPTE_BASE < dist/lms-reset.sql`.
+
+Le fichier tronque **toutes** les tables existantes (comptes, profils, livres,
+prêts, amendes, messages, demandes et anciennes tables de `project.sql`) sans
+toucher au schéma, puis recrée l'administrateur avec un mot de passe bcrypt.
+Il se termine par un `SELECT` de contrôle qui doit renvoyer une seule ligne
+`librarian`.
+
+> Opération **irréversible** : exporter la base avant (`phpMyAdmin → Exporter`).
+> Le mot de passe n'est pas récupérable depuis la base : le noter au moment de
+génération, ou en générer un nouveau avec `php tools/lms-reset.php` (le fichier
+produit écrase l'ancien administrateur sans toucher aux autres tables vides —
+relancer le reset efface de nouveau tout le reste).
 
 ## 3. Téléverser l'application
 
@@ -86,17 +114,18 @@ par `.htaccess` (403 en direct) et ignoré par Git.
 | Test | Attendu |
 | --- | --- |
 | `https://votre-domaine/` | page de connexion bibliothécaire |
-| connexion `admin` / `admin` | tableau de bord avec 6 livres, 5 emprunts |
-| `https://votre-domaine/display-books.php` | 6 titres, pagination entière |
+| connexion de l'administrateur créé par le reset | tableau de bord, compteurs à 0 sur une base neuve |
+| `https://votre-domaine/display-books.php` | tableau vide (« aucun livre »), sans erreur |
+| connexion `admin`/`admin` après reset | **refusée** (le compte de démo n'existe plus) |
 | `https://votre-domaine/user/` | site public, portails étudiant/enseignant |
-| `https://votre-domaine/inc/config.local.php` | **403** |
-| `https://votre-domaine/tests/` | **403** |
+| `https://votre-domaine/inc/config.local.php` | **403** (ou 404 selon la règle Apache du serveur : dans les deux cas, rien ne s'affiche) |
+| `https://votre-domaine/tests/` | **403** (ou 404) |
 
 Puis, immédiatement :
 
 1. **Changer le mot de passe `admin`** (menu profil → `changepass.php`).
-2. Désactiver ou changer les comptes de démonstration (`mamun22`, `samir22`,
-   mot de passe `123456`), ou vider les données de démonstration.
+2. Si le reset n'a pas été importé : vider les données de démonstration
+   (`mamun22`, `samir22`, mot de passe `123456`) avec `dist/lms-reset.sql`.
 3. Activer **AutoSSL** (cPanel → SSL/TLS Status → *Run AutoSSL*), puis
    éventuellement forcer HTTPS (cPanel → Domains → *Force HTTPS Redirect*).
 
