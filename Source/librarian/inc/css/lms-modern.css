@@ -352,7 +352,28 @@ input:focus, textarea:focus, select:focus {
 
 label { color: var(--lms-text); font-weight: 600; }
 
+/* Le champ fichier natif a une largeur intrinsèque qui débordait de la colonne. */
+input[type="file"] { max-width: 100%; }
+
 /* ---------------------------------------------------------------- tableaux */
+/* Conteneurs ajoutés par lms-modern.js autour de chaque tableau : le tableau
+ * défile horizontalement au lieu d'élargir la page (mobile ET bureau). */
+.lms-table-frame {
+    position: relative;
+}
+
+.lms-table-scroll {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+}
+
+.lms-table-scroll > table {
+    margin-bottom: 0 !important;
+}
+
 .dbooks table,
 .std-info table,
 .rbook-info table,
@@ -403,6 +424,70 @@ table.table {
     z-index: 5;
     position: relative;
 }
+
+/* Le décalage de 30 px du bloc profil (et de sa colonne de formulaire)
+ * faisait déborder la page sur tous les écrans. */
+.profile-content,
+.profile-content .ml-30 {
+    width: 100%;
+    margin-left: 0;
+}
+
+/* ------------------------------------------------ grille de livres (portail) */
+.lms-book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+    padding: 8px 0 26px;
+}
+
+.lms-book-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px;
+    text-align: center;
+    background: var(--lms-surface);
+    border: 1px solid var(--lms-border);
+    border-radius: var(--lms-radius);
+    box-shadow: var(--lms-shadow);
+}
+
+.lms-book-card img {
+    width: 100%;
+    max-width: 150px;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px -10px rgba(15, 23, 42, .5);
+}
+
+.lms-book-card h3 {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.lms-book-stock {
+    margin: 0;
+    font-size: 13px;
+    color: var(--lms-muted);
+}
+
+.books-search { padding: 12px 0 4px; }
+
+.books-search .form-row {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 10px;
+    margin: 0;
+}
+
+.books-search .col-8,
+.books-search .col-4 { padding: 0; }
+
+.books-search .btn { width: 100%; }
 
 /* ------------------------------------------------ cartes compteurs dashboard */
 .counterup .box,
@@ -681,10 +766,655 @@ html[data-lms-theme="dark"] #lms-theme-toggle .fa-moon { display: none; }
     transition: opacity .7s cubic-bezier(.2, .8, .2, 1), transform .7s cubic-bezier(.2, .8, .2, 1);
 }
 
-/* ----------------------------------------------------------- responsive */
+/* ============================================================================
+   RESPONSIVE — téléphone et tablette
+   ----------------------------------------------------------------------------
+   ≤ 991 px : le panneau latéral devient un tiroir hors écran (lms-modern.js
+   ajoute la barre supérieure et le bouton menu) ; le contenu occupe 100 %.
+   ≤ 767 px : marges réduites, formulaires empilés, tableaux en défilement
+   horizontal, cartes de statistiques sur deux colonnes.
+   ≤ 420 px : une seule colonne, typographie resserrée.
+   ============================================================================ */
+
+.lms-mobile-bar,
+.lms-nav-overlay,
+.lms-nav-toggle { display: none; }
+
+/* ---------------------------------------------------- barre du haut mobile */
 @media (max-width: 991px) {
-    .main-content .left-sidebar { width: 100%; min-height: 0; position: relative; }
-    .content { width: 100%; }
+    .lms-mobile-bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: sticky;
+        top: 0;
+        /* Au-dessus du tiroir : le bouton menu reste visible en « fermer ». */
+        z-index: 85;
+        height: 58px;
+        padding: 0 10px;
+        padding-top: env(safe-area-inset-top, 0);
+        background: linear-gradient(135deg, var(--lms-topbar-from), var(--lms-topbar-to));
+        color: #fff;
+        box-shadow: 0 8px 24px -12px rgba(2, 6, 23, .8);
+    }
+
+    .lms-mobile-bar .lms-nav-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        flex: 0 0 auto;
+        border: 0;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .12);
+        color: #fff;
+        font-size: 18px;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .lms-mobile-bar .lms-nav-toggle:active { transform: scale(.94); }
+
+    .lms-mobile-bar .lms-mobile-title {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: .2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .lms-mobile-bar .lms-mobile-bell {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        flex: 0 0 auto;
+        border-radius: 12px;
+        color: #fff;
+        font-size: 17px;
+    }
+
+    .lms-mobile-bar .lms-mobile-bell .count {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        min-width: 18px;
+        height: 18px;
+        padding: 0 4px;
+        border-radius: 9px;
+        background: var(--lms-rose);
+        color: #fff;
+        font-size: 11px;
+        line-height: 18px;
+        text-align: center;
+        font-weight: 700;
+    }
+
+    html.lms-nav-open,
+    body.lms-nav-open { overflow: hidden; }
+
+    body.lms-nav-open #lms-theme-toggle { display: none; }
+
+    .lms-nav-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 75;
+        background: rgba(2, 6, 23, .55);
+        -webkit-backdrop-filter: blur(2px);
+        backdrop-filter: blur(2px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity .3s ease;
+    }
+
+    body.lms-nav-open .lms-nav-overlay {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    /* --------------------------------------------------------- tiroir latéral */
+    .main-content .left-sidebar {
+        position: fixed;
+        top: var(--lms-mobile-bar-h, 58px);
+        bottom: 0;
+        left: 0;
+        width: min(86vw, 330px);
+        max-width: 330px;
+        min-height: 0;
+        height: auto;
+        max-height: none;
+        float: none;
+        overflow-y: auto;
+        overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        transform: translateX(-102%);
+        transition: transform .32s cubic-bezier(.2, .8, .2, 1);
+        z-index: 80;
+        box-shadow: 0 0 60px rgba(2, 6, 23, .6);
+    }
+
+    body.lms-nav-open .main-content .left-sidebar {
+        transform: none;
+    }
+
+    .main-content .left-sidebar > .gap-40,
+    .main-content .left-sidebar > .gap-30 { display: none; }
+
+    /* Le titre « lms » est déjà dans la barre du haut. */
+    .main-content .left-sidebar .p-title { display: none; }
+
+    .main-content .left-sidebar .profile {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 18px 16px 16px;
+    }
+
+    .main-content .left-sidebar .profile .profile-pic {
+        width: auto;
+        flex: 0 0 auto;
+        float: none;
+    }
+
+    .main-content .left-sidebar .profile .profile-pic .lms-avatar-sidebar,
+    .main-content .left-sidebar .profile img {
+        width: 56px !important;
+        height: 56px !important;
+    }
+
+    .main-content .left-sidebar .profile .profile-info {
+        width: auto;
+        flex: 1 1 auto;
+        float: none;
+        text-align: left !important;
+        min-width: 0;
+    }
+
+    .main-content .left-sidebar .profile .profile-info h2 {
+        font-size: 17px;
+        margin: 2px 0 0;
+        word-break: break-word;
+    }
+
+    .sidebar-menu { padding-top: 8px; }
+
+    .sidebar-menu h3 { margin-left: 18px; font-size: 12px; padding: 0; }
+
+    .sidebar-menu .border { margin: 8px 0 12px 18px; width: 42px; }
+
+    /* 44 px : cible tactile confortable dans le tiroir. */
+    .sidebar-menu ul li a { width: auto; padding: 11px 14px; font-size: 14px; min-height: 44px; }
+
+    .sidebar-menu .menus1 li,
+    .sidebar-menu .menus2 li,
+    .sidebar-menu .menus3 li,
+    .sidebar-menu .menus4 li { margin-left: 46px; }
+
+    .sidebar-menu .menus1 li a,
+    .sidebar-menu .menus2 li a,
+    .sidebar-menu .menus3 li a,
+    .sidebar-menu .menus4 li a { padding: 9px 0; font-size: 13px; }
+
+    /* ---------------------------------------------------------- zone de contenu */
+    .content {
+        width: 100%;
+        float: none;
+    }
+
+    /* La barre d'en-tête reste en flottants : `.inner` contient aussi la page
+     * entière, un display:flex y écraserait la largeur du contenu (min-content). */
+    .content .inner {
+        height: auto;
+        min-height: 58px;
+        /* 15 px : même gouttière que Bootstrap, pour que les `.row`
+         * (marges négatives de -15 px) restent dans la fenêtre. */
+        padding: 10px 15px;
+        border-radius: 0 0 var(--lms-radius) var(--lms-radius);
+    }
+
+    .content .inner .heading {
+        width: auto;
+        max-width: 62%;
+        float: left;
+        text-align: left !important;
+    }
+
+    .content .inner .heading h3 {
+        font-size: 15px;
+        margin: 0;
+        line-height: 1.25;
+    }
+
+    .content .inner .header-profile {
+        width: auto;
+        float: right;
+        margin-right: 0;
+    }
+
+    /* La barre du haut porte déjà la cloche : on ne la duplique pas. */
+    .content .inner .header-profile .icon { display: none; }
+
+    .content .inner .header-profile .icon i { margin-right: 14px; }
+
+    /* Enfant direct uniquement : le menu déroulant et son pied de menu sont
+     * aussi des <ul>, et ne doivent pas devenir des barres flex visibles. */
+    .header-profile > ul { margin: 0; display: flex; align-items: center; gap: 6px; }
+
+    .header-profile .dropdown > a { display: inline-flex; align-items: center; }
+
+    /* Le nom est masqué dans l'en-tête mobile, pas l'avatar (`.lms-avatar`). */
+    .header-profile .dropdown > a > span:not(.lms-avatar) { display: none; }
+
+    .header-profile .dropdown-menu {
+        right: 0;
+        left: auto;
+        margin-left: 0;
+        top: 52px;
+        min-width: 210px;
+    }
+
+    .header-profile .dropdown-menu .user-header p { margin-left: 0; }
+
+    .header-profile .dropdown-menu .user-footer ul {
+        display: flex;
+        justify-content: space-around;
+        gap: 8px;
+        margin-left: 0;
+    }
+
+    .header-profile .dropdown-menu .user-footer ul li { float: none; }
+
+    .header-profile .dropdown-menu .user-footer a { margin-left: 0; display: block; }
+
+    /* -------------------------------------------------------- en-tête de page */
+    .dashboard-header .left { padding: 12px 2px 4px; }
+
+    .dashboard-header .right {
+        padding: 4px 2px 12px;
+        margin-right: 0;
+        text-align: left !important;
+    }
+
+    .dashboard-header .right a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin-right: 12px;
+        padding: 6px 0;
+    }
+
+    /* 15 px comme Bootstrap : les `.row` à marge négative restent alignées. */
+    .dashboard-content > .container,
+    .student-wrapper > .container,
+    .dashboard-content .container { padding-left: 15px; padding-right: 15px; }
+
+    /* Deux pages placent une `.row` directement dans l'en-tête, sans
+     * `.container` : ses marges négatives de -15 px déborderaient de 30 px. */
+    .dashboard-header > .row,
+    .profile-content > .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .footer { padding: 16px 10px; }
+
+    /* --------------------------------------------------------------- tableaux */
+    .lms-table-frame {
+        position: relative;
+        margin-bottom: 12px;
+        border-radius: var(--lms-radius);
+    }
+
+    /* Dégradé côté droit : signale qu'il reste des colonnes à faire défiler.
+     * Masqué quand le tableau est entièrement visible ou déjà déroulé à fond. */
+    .lms-table-frame::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: 26px;
+        border-radius: 0 var(--lms-radius) var(--lms-radius) 0;
+        background: linear-gradient(90deg, rgba(15, 23, 42, 0), rgba(15, 23, 42, .20));
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity .25s ease;
+    }
+
+    .lms-table-frame.lms-scrollable::after { opacity: 1; }
+
+    .lms-table-frame.lms-scroll-end::after { opacity: 0; }
+
+    .lms-table-scroll {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        border-radius: var(--lms-radius);
+        margin-bottom: 0;
+    }
+
+    /* Pas de min-width imposé : les cellules en `nowrap` élargissent
+     * naturellement le tableau au-delà de la fenêtre, et seul le conteneur
+     * défile — un tableau de deux colonnes reste donc compact. */
+    /* `max-content` : le tableau prend la largeur réelle de ses colonnes (même
+     * quand DataTables a figé des largeurs en pixels) au lieu de rogner le texte.
+     * Le fond arrondi est porté par le cadre, donc on peut lever `overflow`. */
+    .lms-table-scroll > table {
+        width: max-content !important;
+        min-width: 100%;
+        table-layout: auto !important;
+        overflow: visible !important;
+        margin-bottom: 0 !important;
+    }
+
+    .lms-table-scroll > table th,
+    .lms-table-scroll > table td { white-space: nowrap; }
+
+    .lms-table-scroll > table td:nth-child(2),
+    .lms-table-scroll > table th:nth-child(2) { white-space: normal; min-width: 110px; }
+
+    /* contrôles DataTables */
+    .dataTables_wrapper { width: 100%; }
+
+    .dataTables_wrapper .dataTables_length,
+    .dataTables_wrapper .dataTables_filter {
+        width: 100%;
+        float: none;
+        text-align: left;
+        margin: 0 0 10px;
+    }
+
+    .dataTables_wrapper .dataTables_filter input {
+        width: 100%;
+        margin-left: 0 !important;
+        box-sizing: border-box;
+    }
+
+    .dataTables_wrapper .dataTables_length select { min-height: 40px; }
+
+    .dataTables_wrapper .dataTables_info {
+        float: none;
+        width: 100%;
+        text-align: center;
+        margin: 10px 0 4px;
+        font-size: 13px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate {
+        float: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+        margin: 0 0 12px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button,
+    .dataTables_wrapper .dataTables_paginate .page-link,
+    .pagination .page-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        margin: 0 !important;
+        padding: 0 12px !important;
+    }
+
+    /* Icônes d'action dans les tableaux (corbeille, etc.) */
+    .lms-icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+        min-height: 44px;
+        border-radius: 12px;
+        background: rgba(244, 63, 94, .14);
+        color: var(--lms-rose) !important;
+        font-size: 16px;
+    }
+
+    .table > thead > tr > th { font-size: 12px !important; letter-spacing: .6px; }
+
+    /* ------------------------------------------------------------- formulaires */
+    .bstore {
+        width: auto !important;
+        max-width: 100%;
+        margin-left: 0 !important;
+        padding: 0 2px 20px;
+    }
+
+    .profile-content {
+        width: auto;
+        margin-left: 0 !important;
+    }
+
+    .profile-content .col-md-3 { text-align: center; }
+
+    .profile-content .photo {
+        width: 128px;
+        height: 128px;
+        margin: 0 auto;
+    }
+
+    .profile-content .photo img,
+    .profile-content .photo .lms-avatar-profile {
+        width: 128px !important;
+        height: 128px !important;
+        border-radius: 50% !important;
+    }
+
+    .uploadPhoto { text-align: left; }
+
+    input[type="file"] { max-width: 100%; }
+
+    .pagination {
+        margin-left: 0 !important;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .pagination ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+
+    .pagination ul li a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 40px;
+        min-height: 40px;
+        margin-right: 0;
+    }
+
+    .login-body { width: 100%; max-width: 100%; }
+
+    /* Blocs à largeur fixe hérités du design d'origine. */
+    .pass-content,
+    .issue-content {
+        width: 100% !important;
+        max-width: 100%;
+        margin: 0 auto !important;
+        padding: 20px 14px !important;
+    }
+
+    .details .details-control {
+        width: 100%;
+        margin-right: 0;
+        float: none;
+    }
+
+    .control-books img { width: 110px; height: auto; }
+
+    .control-books h3 { font-size: 16px; }
+
+    .mb-20 { margin-bottom: 14px; }
+
+    /* cibles tactiles confortables (≥ 44 px) */
+    .btn,
+    .submit,
+    .login-btn,
+    .change,
+    input[type="submit"],
+    button { min-height: 44px; }
+
+    .btn.btn-sm { min-height: 38px; }
+}
+
+/* ------------------------------------------------------------------ ≤ 767 px */
+@media (max-width: 767px) {
+    /* authentification (lms + portail étudiant/enseignant) */
+    .login,
+    .registration {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        /* Formulaire centré verticalement : plus de grand vide sous la carte. */
+        min-height: calc(100vh - 60px);
+        min-height: calc(100dvh - 60px);
+        padding: 22px 14px 34px !important;
+        margin-bottom: 0;
+    }
+
+    .login .wrapper,
+    .registration .wrapper,
+    .registration .reg-wrapper {
+        width: 100%;
+        max-width: 560px;
+        margin: 0 auto;
+    }
+
+    .login-content,
+    .reg-body {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 24px 18px !important;
+        border-radius: 18px !important;
+    }
+
+    .reg-header h2 { font-size: 21px; line-height: 1.25; padding: 0 4px; }
+
+    .reg-header .role-switch { font-size: 14px; line-height: 2; }
+
+    .reg-body .form-group {
+        display: block;
+        width: 100%;
+        margin: 0 0 14px !important;
+    }
+
+    .reg-body .form-group label,
+    .form-inline .form-group label {
+        display: block;
+        width: 100% !important;
+        text-align: left !important;
+        margin: 0 0 6px !important;
+        font-size: 13px;
+    }
+
+    .reg-body .form-group .form-control,
+    .reg-body .custom,
+    .form-inline .form-control {
+        width: 100% !important;
+        max-width: 100%;
+    }
+
+    .reg-body .submit { margin: 8px 0 0 !important; text-align: center; }
+
+    .reg-body .submit .change { margin-left: 0; width: 100%; }
+
+    .reg-wrapper span.error,
+    .reg-body span.success {
+        margin-left: 0 !important;
+        display: block;
+        padding: 0 0 8px;
+    }
+
+    .login-body a.reset_pass { margin-left: 0; display: block; margin-top: 12px; text-align: center; }
+
+    .login-footer .change_link { font-size: 14px; }
+
+    .login-footer .change_link a { margin-left: 0; }
+
+    /* tableaux de bord : cartes sur deux colonnes */
+    .counterup {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 10px 0 0;
+    }
+
+    .counterup > [class*="col-"] {
+        width: 100% !important;
+        max-width: none !important;
+        flex: 0 0 auto !important;
+        padding: 0 !important;
+    }
+
+    .counterup .box,
+    .counterup .box2,
+    .counterup .box3,
+    .counterup .box4 {
+        margin-bottom: 0 !important;
+        min-height: 96px;
+        padding: 14px !important;
+    }
+
+    .counterup .box i,
+    .counterup .box2 i,
+    .counterup .box3 i,
+    .counterup .box4 i { font-size: 30px !important; margin-top: 4px; }
+
+    .counterup .box h3,
+    .counterup .box2 h3,
+    .counterup .box3 h3,
+    .counterup .box4 h3 { font-size: 22px; }
+
+    .counterup .box h4 a,
+    .counterup .box2 h4 a,
+    .counterup .box3 h4 a,
+    .counterup .box4 h4 a { font-size: 13px; }
+
+    /* formulaires généreux de l'admin */
+    .issue-wrapper,
+    .details,
+    .reg-body.user-content { padding-left: 0 !important; padding-right: 0 !important; }
+
+    .form-inline .form-group {
+        display: block;
+        width: 100%;
+        margin: 0 0 14px !important;
+    }
+}
+
+/* ------------------------------------------------------------------ ≤ 575 px */
+@media (max-width: 575px) {
+    .lms-book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+
+    .lms-book-card img { height: 150px; }
+
+    .lms-book-card h3 { font-size: 13px; }
+}
+
+/* ------------------------------------------------------------------ ≤ 420 px */
+@media (max-width: 420px) {
+    .content .inner .heading h3 { font-size: 13.5px; }
+
+    .reg-header h2 { font-size: 19px; }
+
+    .login-content,
+    .reg-body { padding: 20px 14px !important; }
+
+    .lms-table-scroll > table td,
+    .lms-table-scroll > table th { padding-left: 10px; padding-right: 10px; }
 }
 
 /* ------------------------------------------------- accessibilité / motion */

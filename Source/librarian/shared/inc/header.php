@@ -34,7 +34,7 @@ $user_row = $user;
 	<link rel="stylesheet" href="inc/css/fontawesome-all.min.css">
 	<link rel="stylesheet" href="inc/css/datatables.min.css">
 	<link rel="stylesheet" href="inc/css/pro1.css">
-	<link rel="stylesheet" href="inc/css/lms-modern.css">
+	<link rel="stylesheet" href="../inc/css/lms-modern.css">
 	<link rel="stylesheet" href="inc/css/lms-avatar.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,3 +127,4 @@ $user_row = $user;
 							</li>
 						</ul>
 					</div>
+				</div>

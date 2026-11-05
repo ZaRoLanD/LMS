@@ -21,6 +21,6 @@
 	<script src="inc/js/datatables.min.js"></script>
 	<script src="inc/js/datatables.js"></script>
 	<script src="inc/js/custom.js"></script>
-	<script src="inc/js/lms-modern.js"></script>
+	<script src="../inc/js/lms-modern.js"></script>
 </body>
 </html>

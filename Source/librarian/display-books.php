@@ -52,7 +52,7 @@
                                  $res = q_all("select * from books order by id");
                                  foreach ($res as $row) {
                                     echo "<tr>";
-                                    echo "<td>"; ?><img src="../<?php echo $row["image_path"]; ?> " height="100" width="100" alt=""> <?php echo "</td>";
+                                    echo "<td>"; ?><img src="../<?php echo e($row["image_path"]); ?>" height="100" width="100" alt="" loading="lazy"> <?php echo "</td>";
                                     echo "<td>";
                                     echo e($row["title"]);
                                     echo "</td>";
@@ -75,7 +75,7 @@
                                     echo e($row["available"]);
                                     echo "</td>";
                                      echo "<td>";
-                                    ?><a href="delete-book.php?id=<?php echo $row["id"]; ?> "><i class="fas fa-trash"></i></a><?php
+                                    ?><a href="delete-book.php?id=<?php echo (int) $row["id"]; ?>" class="lms-icon-btn" title="Supprimer ce livre"><i class="fas fa-trash"></i></a><?php
                                     echo "</td>";
                                     echo "</tr>";
                                 }

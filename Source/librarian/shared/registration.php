@@ -8,10 +8,11 @@ require_once __DIR__ . '/function.php';
 <html lang="fr">
 <head>
 	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<title>LMS — Système de Gestion de Bibliothèque</title>
 	<link rel="stylesheet" href="inc/css/bootstrap.min.css">
 	<link rel="stylesheet" href="inc/css/fontawesome-all.min.css">    <link rel="stylesheet" href="inc/css/pro1.css">
-    <link rel="stylesheet" href="inc/css/lms-modern.css">
+    <link rel="stylesheet" href="../inc/css/lms-modern.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">

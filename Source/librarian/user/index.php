@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<title>LMS — Système de Gestion de Bibliothèque</title>
 	<link rel="icon" type="image/png" href="dist/img/favicon.ico">
 	<link rel="stylesheet" href="dist/css/bootstrap.min.css">
@@ -10,6 +11,7 @@
 	<link rel="stylesheet" href="dist/css/owl.theme.default.min.css">
 	<link rel="stylesheet" href="dist/css/animate.css">
 	<link rel="stylesheet" href="dist/css/main.css">
+	<link rel="stylesheet" href="dist/css/mobile.css">
 </head>
 <body>
 	<div class="header">

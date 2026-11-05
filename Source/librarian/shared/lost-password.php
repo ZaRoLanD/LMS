@@ -39,11 +39,12 @@ if (isset($_POST["reset-password"])) {
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>LMS — Système de Gestion de Bibliothèque</title>
     <link rel="stylesheet" href="inc/css/bootstrap.min.css">
     <link rel="stylesheet" href="inc/css/fontawesome-all.min.css">
     <link rel="stylesheet" href="inc/css/pro1.css">
-    <link rel="stylesheet" href="inc/css/lms-modern.css">
+    <link rel="stylesheet" href="../inc/css/lms-modern.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -57,16 +58,39 @@ if (isset($_POST["reset-password"])) {
         })();
     </script>
     <style>
+        /* Page volontairement minimale : carte centrée, pleine largeur sur mobile. */
         body{
-            background: lightblue;
-            padding: 100px;
+            background: var(--lms-bg);
+            padding: 6vh 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
         }
-        .thankyou-content{
-            width: 850px;
-            margin: 0 auto;
+        .login-form{
+            width: 100%;
+            max-width: 440px;
+            padding: 30px 24px;
+            background: var(--lms-surface);
+            border: 1px solid var(--lms-border);
+            border-radius: 20px;
+            box-shadow: var(--lms-shadow);
         }
-        img{
-            margin-top: 15px;
+        .login-form .form-title{
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 18px;
+            color: var(--lms-text);
+        }
+        .login-form .form-group{
+            margin-bottom: 14px;
+        }
+        .login-form input[type=email]{
+            width: 100%;
+        }
+        .login-form .login-btn{
+            width: 100%;
+            min-height: 46px;
         }
     </style>
 </head>
@@ -85,6 +109,6 @@ if (isset($_POST["reset-password"])) {
 </form>
 
 <button type="button" id="lms-theme-toggle" title="Thème clair / sombre" aria-label="Basculer le thème"><i class="fas fa-moon"></i><i class="fas fa-sun"></i></button>
-<script src="inc/js/lms-modern.js"></script>
+<script src="../inc/js/lms-modern.js"></script>
 </body>
 </html>

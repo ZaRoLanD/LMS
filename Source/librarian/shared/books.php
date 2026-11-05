@@ -11,10 +11,8 @@ include __DIR__ . '/inc/header.php';
 
 if (isset($_POST["submit1"])) {
     $res = q_all("select * from books where title like concat(?, '%')", array($_POST["search"]));
-    echo "<table class='table control-books'>";
 } else {
     $res = q_all("select * from books where available > 0");
-    echo "<table id='dtBasicExample' class='table control-books'>";
 }
 ?>
 	<!--dashboard area-->
@@ -36,53 +34,41 @@ if (isset($_POST["submit1"])) {
 				</div>
 			</div>
 			<div class="books">
-				<form action="" method="post" name="form1">
-					<table class="table ">
-						<tr>
-							<td>
+				<div class="container">
+					<form action="" method="post" name="form1" class="books-search">
+						<div class="form-row">
+							<div class="col-8">
 								<input type="text" name="search" class="form-control" placeholder="Titre du livre">
-							</td>
-							<td>
-								 <input type="submit" name="submit1" class="btn btn-info" value="Rechercher">
-							</td>
-						</tr>
-					</table>
-                </form>
-                <?php
-                    $i = 0;
-                    foreach ($res as $row) {
-                        $i = $i + 1;
-                        echo "<td>";
-                        if ($row["file_path"] !== '') {
-                            ?> <a href="../<?php echo $row["file_path"]; ?>" target="_blank"><img src="../<?php echo $row["image_path"]; ?>" alt=""></a> <?php
-                        } else {
-                            ?> <img src="../<?php echo $row["image_path"]; ?>" alt=""> <?php
-                        }
-                        echo "</br>";
-                        echo "</br>";
-                        echo "<b>" . e($row["title"]); "</b>";
-                        echo "</br>";
-                        echo "<b>" . "Disponibles : " . e($row["available"]); "</b>";
-                        echo "</td>";
+							</div>
+							<div class="col-4">
+								<input type="submit" name="submit1" class="btn btn-info" value="Rechercher">
+							</div>
+						</div>
+					</form>
 
-                        if ($i >= 4) {
-                            echo "</tr>";
-                            echo "<tr>";
-                            $i = 0;
-                        }
-                    }
-                    echo "</tr>";
-                    echo "</table>";
-                ?>
+					<?php if (count($res)) { ?>
+					<div class="lms-book-grid">
+						<?php foreach ($res as $row) { ?>
+						<article class="lms-book-card">
+							<?php if (!empty($row["file_path"])) { ?>
+								<a href="../<?php echo e($row["file_path"]); ?>" target="_blank" rel="noopener">
+									<img src="../<?php echo e($row["image_path"]); ?>" alt="<?php echo e($row["title"]); ?>" loading="lazy">
+								</a>
+							<?php } else { ?>
+								<img src="../<?php echo e($row["image_path"]); ?>" alt="<?php echo e($row["title"]); ?>" loading="lazy">
+							<?php } ?>
+							<h3><?php echo e($row["title"]); ?></h3>
+							<p class="lms-book-stock">Disponibles : <b><?php echo (int) $row["available"]; ?></b></p>
+						</article>
+						<?php } ?>
+					</div>
+					<?php } else { ?>
+						<div class="alert alert-info">Aucun livre ne correspond à votre recherche.</div>
+					<?php } ?>
+				</div>
 			</div>
 		</div>
 	</div>
 	<?php
 		include __DIR__ . '/inc/footer.php';
 	 ?>
- <script>
-    $(document).ready(function () {
-    $('#dtBasicExample').DataTable();
-    $('.dataTables_length').addClass('bs-select');
-    });
-  </script>

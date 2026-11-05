@@ -11,6 +11,7 @@
 	<link rel="stylesheet" href="dist/css/owl.theme.default.min.css">
 	<link rel="stylesheet" href="dist/css/animate.css">
 	<link rel="stylesheet" href="dist/css/main.css">
+	<link rel="stylesheet" href="dist/css/mobile.css">
 	<link href="https://fonts.googleapis.com/css?family=Exo+2:400,500,600" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css?family=Lato" rel="stylesheet">
 </head>
