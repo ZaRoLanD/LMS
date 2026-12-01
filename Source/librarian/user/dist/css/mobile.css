@@ -58,8 +58,16 @@
         display: none;
     }
 
-    /* Menu déroulant « Connexion » : dans le flux, pas en superposition. */
-    .header-right ul ul {
+    /* Menu « Connexion » : au doigt il n'y a pas de survol, on déplie donc ses
+     * deux entrées dans la barre. Le bouton « Connexion » n'est qu'un ouvreur
+     * de menu : masqué, la barre se lit dans l'ordre attendu (étudiant,
+     * enseignant, contact) au lieu d'afficher les sous-liens avant lui. */
+    .header-right > ul > li.dropdown { display: contents; }
+
+    .header-right > ul > li.dropdown > a.dropdown-toggle { display: none; }
+
+    .header-right > ul > li.dropdown > ul {
+        display: contents;
         position: static;
         min-width: 0;
         border: 0;
@@ -68,9 +76,13 @@
         padding: 0;
     }
 
-    .header-right ul ul li a {
-        display: block;
-        padding: 8px 10px;
+    .header-right > ul > li.dropdown > ul > li { display: block; }
+
+    .header-right > ul > li.dropdown > ul > li > a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 7px 9px;
         color: #D52B2A;
         font-size: 14px;
     }
