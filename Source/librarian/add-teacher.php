@@ -6,6 +6,7 @@
                 window.location="login.php";
             </script>
         <?php
+        exit;
     }
     include 'inc/header.php';
     include 'inc/connection.php';

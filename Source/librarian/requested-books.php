@@ -6,6 +6,7 @@
                 window.location="login.php";
             </script>
         <?php
+        exit;
     }
     $page = 'rbook';
     include 'inc/header.php';
