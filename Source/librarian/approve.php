@@ -17,8 +17,7 @@ if ($email != '') {
     $to      = $email;
     $subject = "Account Conformation";
     $message = "Your account is approved. Now you can login your account";
-    $headers = "From: " . lms_mail_from();
-    mail($to, $subject, $message, $headers);
+    lms_mail_send($to, $subject, $message);
 }
 ?>
 <script type="text/javascript">

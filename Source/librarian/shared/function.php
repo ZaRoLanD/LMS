@@ -112,8 +112,7 @@ if (isset($_POST["submit"])) {
             $to         = $email;
             $subject    = "Vérification de votre e-mail";
             $message    = "<a href='$verify_url'>Vérifier mon e-mail</a>";
-            $headers    = lms_mail_headers();
-            mail($to, $subject, $message, $headers);
+            lms_mail_send($to, $subject, $message);
 
             header('location: thankyou.php?role=' . urlencode($role));
             exit;

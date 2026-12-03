@@ -63,6 +63,9 @@
                             <input class="btn btn-info submit" type="submit" name="login" value="Se connecter">
                             
                         </div>
+                        <div class="text-center">
+                            <a class="reset_pass" href="shared/lost-password.php?role=librarian" style="color:#fff;text-decoration:underline;">Mot de passe oublié ?</a>
+                        </div>
                     </form>
                 </div>                 <?php 
                     if (isset($_POST["login"])) {

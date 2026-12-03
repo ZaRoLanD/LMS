@@ -211,7 +211,8 @@ $member = isset($_SESSION["issue_member_id"])
                                                     window.location.href=window.location.href;
                                                 </script>
                                             <?php
-                                        } catch (PDOException $ex) {
+        exit;
+    } catch (PDOException $ex) {
                                             db()->rollBack();
                                             ?>
                                                 <div class="alert alert-danger col-lg-6 col-lg-push-3">

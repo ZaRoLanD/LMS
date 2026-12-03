@@ -343,6 +343,26 @@ WHERE NOT EXISTS (
     AND br.`url` = rq.`burl`
 );
 
+-- ----------------------------------------------------------------------------
+-- 8. password_resets (liens « mot de passe oublié »)
+--    Seul le hachage SHA-256 du jeton est stocké : une fuite de cette table ne
+--    permet pas de réinitialiser un compte. Un jeton expire au bout d'une heure
+--    et sa ligne est supprimée dès qu'il a servi (usage unique).
+-- ----------------------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS `password_resets` (
+  `id`         INT UNSIGNED NOT NULL AUTO_INCREMENT,
+  `user_id`    INT UNSIGNED NOT NULL,
+  `token_hash` CHAR(64)     NOT NULL,
+  `expires_at` DATETIME     NOT NULL,
+  `created_at` DATETIME     NOT NULL,
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uq_password_resets_token` (`token_hash`),
+  KEY `idx_password_resets_user` (`user_id`),
+  CONSTRAINT `fk_password_resets_user`
+    FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
+    ON DELETE CASCADE ON UPDATE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
 COMMIT;
 SET FOREIGN_KEY_CHECKS = 1;
 

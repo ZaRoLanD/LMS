@@ -27,9 +27,10 @@ return array(
     // ou sont rejetés (SPF/DKIM).
     'mail_from' => 'no-reply@exemple.com',
 
-    // Envoi SMTP authentifié (facultatif ; sans ces clés, mail() est utilisé).
-    'smtp_host' => '',
-    'smtp_user' => '',
-    'smtp_pass' => '',
-    'smtp_port' => 587,
+    // Envoi par API HTTPS ('brevo' par défaut, ou 'resend'). L'hébergeur
+    // refuse le SMTP sortant (25/465/587), donc sans cette clé aucune
+    // adresse e-mail ne peut être livrée : seuls mail() et le journal local
+    // restent, ce qui ne suffit pas en production.
+    'mail_api'     => 'brevo',
+    'mail_api_key' => '',
 );

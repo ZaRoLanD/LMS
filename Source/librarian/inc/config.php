@@ -194,4 +194,71 @@ if (!function_exists('lms_config')) {
             . "MIME-Version: 1.0\r\n"
             . "Content-type: text/html; charset=UTF-8\r\n";
     }
+
+    /**
+     * Envoi d'un e-mail HTML.
+     *
+     * L'hébergeur refuse le SMTP sortant (ports 25/465/587 refusés, donc mail()
+     * ne peut rien livrer). Si une clé d'API est configurée (`mail_api_key`),
+     * le message part en HTTPS : Brevo par défaut, ou Resend avec
+     * `mail_api` = 'resend'. Sans clé, on garde mail() pour le développement.
+     */
+    function lms_mail_send($to, $subject, $html)
+    {
+        $to = trim((string) $to);
+        if (!filter_var($to, FILTER_VALIDATE_EMAIL)) {
+            return false;
+        }
+
+        $key = (string) lms_setting('mail_api_key', '');
+        if ($key === '') {
+            return @mail($to, (string) $subject, (string) $html, lms_mail_headers());
+        }
+
+        $from = lms_mail_from();
+        $api  = strtolower((string) lms_setting('mail_api', 'brevo'));
+
+        if ($api === 'resend') {
+            $url     = 'https://api.resend.com/emails';
+            $payload = array(
+                'from'    => $from,
+                'to'      => array($to),
+                'subject' => (string) $subject,
+                'html'    => (string) $html,
+            );
+            $headers = array('Authorization: Bearer ' . $key);
+        } else {
+            $url     = 'https://api.brevo.com/v3/smtp/email';
+            $payload = array(
+                'sender'      => array('email' => $from, 'name' => 'LMS'),
+                'to'          => array(array('email' => $to)),
+                'subject'     => (string) $subject,
+                'htmlContent' => (string) $html,
+            );
+            $headers = array('api-key: ' . $key);
+        }
+
+        $ch = curl_init($url);
+        curl_setopt_array($ch, array(
+            CURLOPT_POST           => true,
+            CURLOPT_RETURNTRANSFER => true,
+            CURLOPT_TIMEOUT        => 20,
+            CURLOPT_POSTFIELDS     => json_encode($payload),
+            CURLOPT_HTTPHEADER     => array_merge($headers, array(
+                'Content-Type: application/json',
+                'Accept: application/json',
+            )),
+        ));
+        $response = curl_exec($ch);
+        $status   = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+        $error    = curl_error($ch);
+        curl_close($ch);
+
+        if ($status < 200 || $status >= 300) {
+            error_log('LMS mail: échec ' . $api . ' (' . $status . ') ' . $response . ' ' . $error);
+            return false;
+        }
+
+        return true;
+    }
 }

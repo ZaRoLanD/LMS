@@ -48,8 +48,7 @@
             $to = "$email";
             $subject = "Vérification de votre e-mail";
             $message = "<a href='" . lms_url('shared/verify.php?role=teacher&vkey=' . urlencode($vkey)) . "'>Vérifier mon e-mail</a>";
-            $headers = lms_mail_headers();
-            mail($to, $subject, $message,$headers);
+            lms_mail_send($to, $subject, $message);
 		}
 	}
 ?>

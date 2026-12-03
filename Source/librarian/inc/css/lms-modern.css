@@ -1338,7 +1338,16 @@ html[data-lms-theme="dark"] #lms-theme-toggle .fa-moon { display: none; }
         padding: 0 0 8px;
     }
 
-    .login-body a.reset_pass { margin-left: 0; display: block; margin-top: 12px; text-align: center; }
+    .login-body a.reset_pass {
+        margin-left: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        margin-top: 12px;
+        padding: 0 8px;
+        text-align: center;
+    }
 
     .login-footer .change_link { font-size: 14px; }
 

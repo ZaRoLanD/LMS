@@ -72,6 +72,32 @@ if (!function_exists('lms_user_roles')) {
         $role  = lms_role($role);
         return $roles[$role];
     }
+
+    /**
+     * Roles allowed to reset their password by e-mail.
+     *
+     * Librarians sign in on their own portal (../index.php) and cannot create
+     * an account on this shared portal, so they are deliberately absent from
+     * lms_user_roles(); the reset flow must still find them in `users`, hence
+     * this list, used only by lost-password.php and reset-password.php.
+     */
+    function lms_reset_roles()
+    {
+        return array(
+            'student'   => array('label' => 'Étudiant',       'role_value' => 'student'),
+            'teacher'   => array('label' => 'Enseignant',     'role_value' => 'teacher'),
+            'librarian' => array('label' => 'Bibliothécaire', 'role_value' => 'librarian'),
+        );
+    }
+
+    /** Resolve the role of the reset flow (unknown values fall back to student). */
+    function lms_reset_role($role = null)
+    {
+        $roles = lms_reset_roles();
+        $role  = strtolower(trim((string) $role));
+
+        return isset($roles[$role]) ? $role : 'student';
+    }
 }
 
 /** HTML-escape helper used by every shared page. */
