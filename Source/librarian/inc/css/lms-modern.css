@@ -806,6 +806,38 @@ html[data-lms-theme="dark"] #lms-theme-toggle .fa-moon { display: none; }
 
 /* ---------------------------------------------------- barre du haut mobile */
 @media (max-width: 991px) {
+    /* La barre du haut nomme déjà la page : la bande `.inner` (second titre
+     * « Panneau du bibliothécaire » et avatar) est un doublon d'en-tête. Le
+     * compte reste accessible par le tiroir (Profil, Déconnexion). Elle
+     * n'est masquée que si lms-modern.js a bien ajouté la barre. */
+    body.lms-has-mobile-bar .content .inner { display: none !important; }
+
+    /* Bascule de thème : déplacée dans la barre du haut (lms-modern.js),
+     * elle ne flotte plus par-dessus le contenu de la page. */
+    #lms-theme-toggle { display: none; }
+
+    .lms-mobile-bar #lms-theme-toggle.lms-theme-in-bar {
+        display: inline-flex;
+        position: static;
+        width: 44px;
+        height: 44px;
+        flex: 0 0 auto;
+        margin: 0;
+        border: 0;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .12);
+        color: #fbbf24;
+        font-size: 17px;
+        box-shadow: none;
+        transform: none;
+    }
+
+    .lms-mobile-bar #lms-theme-toggle.lms-theme-in-bar:hover,
+    .lms-mobile-bar #lms-theme-toggle.lms-theme-in-bar:active {
+        transform: none;
+        box-shadow: none;
+    }
+
     .lms-mobile-bar {
         display: flex;
         align-items: center;
@@ -883,7 +915,6 @@ html[data-lms-theme="dark"] #lms-theme-toggle .fa-moon { display: none; }
     html.lms-nav-open,
     body.lms-nav-open { overflow: hidden; }
 
-    body.lms-nav-open #lms-theme-toggle { display: none; }
 
     .lms-nav-overlay {
         display: block;

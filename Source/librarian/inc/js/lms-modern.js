@@ -150,6 +150,8 @@
 
         document.body.insertBefore(bar, document.body.firstChild);
         document.body.insertBefore(overlay, bar.nextSibling);
+        /* La bande `.inner` ne disparaît (CSS) que si la barre existe bien. */
+        document.body.classList.add('lms-has-mobile-bar');
 
         var lastFocus = null;
 
@@ -201,6 +203,27 @@
         window.addEventListener('resize', function () {
             if (window.innerWidth > 991 && isOpen()) { setOpen(false); }
         });
+
+        placeThemeToggle(bar);
+    }
+
+    /* Sur téléphone, le bouton thème flottant passait par-dessus le contenu :
+     * il rejoint la barre du haut, entre le titre et la cloche. Sur ordinateur,
+     * il retrouve sa position flottante habituelle en bas à droite. */
+    function placeThemeToggle(bar) {
+        var btn = document.getElementById('lms-theme-toggle');
+        if (!btn) { return; }
+
+        if (window.innerWidth <= 991) {
+            if (bar && btn.parentNode !== bar) {
+                btn.classList.add('lms-theme-in-bar');
+                bar.insertBefore(btn, bar.querySelector('.lms-mobile-bell'));
+            }
+        } else if (btn.parentNode && btn.parentNode.classList
+            && btn.parentNode.classList.contains('lms-mobile-bar')) {
+            btn.classList.remove('lms-theme-in-bar');
+            document.body.appendChild(btn);
+        }
     }
 
     /* ------------------------------------------------- tableaux défilables */
@@ -259,6 +282,7 @@
     window.addEventListener('resize', function () {
         var frames = document.querySelectorAll('.lms-table-frame');
         for (var i = 0; i < frames.length; i++) { updateScrollHint(frames[i]); }
+        placeThemeToggle(document.getElementById('lms-mobile-bar'));
     }, { passive: true });
 
     /* ------------------------------------------------------------ stockage thème */

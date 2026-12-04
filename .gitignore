@@ -21,3 +21,6 @@ Source/librarian/smoke-cookies*.txt
 # OS
 .DS_Store
 Thumbs.db
+
+# Captures d'ecran de verification (non versionnees)
+docs/screenshots/
