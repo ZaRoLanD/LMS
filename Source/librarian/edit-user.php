@@ -12,7 +12,7 @@ if (!lms_current_librarian()) {
     exit;
 }
 
-$page = '';
+$page = 'members';
 include 'inc/header.php';
 
 $id   = isset($_GET['id']) ? (int) $_GET['id'] : 0;
@@ -129,7 +129,7 @@ if ($user) {
 					<div class="col-md-6">
 						<div class="right text-right">
 							<a href="dashboard.php"><i class="fas fa-home"></i>Accueil</a>
-							<a href="status.php"><i class="fas fa-user-check"></i>Statuts</a>
+							<a href="view-users.php"><i class="fas fa-users"></i>Membres</a>
 							<span class="disabled">Modifier un utilisateur</span>
 						</div>
 					</div>
@@ -138,7 +138,7 @@ if ($user) {
 					<?php if (!$user) { ?>
 						<div class="alert alert-danger">
 							<strong>Utilisateur introuvable.</strong>
-							<a href="status.php">Retour aux statuts</a>
+							<a href="view-users.php">Retour aux membres</a>
 						</div>
 					<?php } ?>
 
@@ -149,7 +149,7 @@ if ($user) {
 					<?php if ($saved) { ?>
 						<div class="alert alert-success">
 							<strong>Succès !</strong> Le compte de <?php echo e($name); ?> a été mis à jour.
-							<a href="status.php">Retour aux statuts</a>
+							<a href="view-users.php">Retour aux membres</a>
 						</div>
 					<?php } ?>
 

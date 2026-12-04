@@ -1,7 +1,7 @@
 <?php
     include 'inc/connection.php';
     $page = isset($page) ? $page : '';   // pages may not define an active menu key
-    $not = q_val("select count(*) from book_requests where is_read = 0");
+    $not = (int) q_val("select count(*) from book_requests where is_read = 0");
     $lib = lms_current_librarian();
  ?>
 <!DOCTYPE html>
@@ -35,7 +35,7 @@
 		<div class="wrapper">
 			<div class="left-sidebar">
 				<div class="p-title">
-                    <h3><a href=""><i class="fas fa-book"></i><span>lms</span></a></h3>
+                    <h3><a href="dashboard.php"><i class="fas fa-book"></i><span>lms</span></a></h3>
 				</div>
 				<div class="gap-40"></div>
 				<div class="profile">
@@ -60,51 +60,42 @@
 				</div>
 				<div class="gap-30"></div>
 				<div class="sidebar-menu">
-					<h3>Général</h3>
+					<h3>Navigation</h3>
 					<div class="border"></div>
 	                <ul>
 	                    <li class="menu <?php if($page=='home'){ echo 'active';} ?>">
       						<a href="dashboard.php"><i class="fas fa-home"></i>Tableau de bord</a>
     					</li>
-    					
-    					  <li class="menu <?php if($page=='profile'){ echo 'active';} ?>">
+	                    <li class="menu <?php if($page=='books'){ echo 'active';} ?>">
+      						<a href="display-books.php"><i class="fas fa-book"></i>Livres</a>
+    					</li>
+	                    <li class="menu <?php if($page=='addbook'){ echo 'active';} ?>">
+      						<a href="add-book.php"><i class="fas fa-plus-circle"></i>Ajouter un livre</a>
+    					</li>
+	                    <li class="menu <?php if($page=='ibook'){ echo 'active';} ?>">
+      						<a href="issued-books.php"><i class="fas fa-bookmark"></i>Prêts</a>
+    					</li>
+	                    <li class="menu <?php if($page=='return'){ echo 'active';} ?>">
+      						<a href="return-book.php"><i class="fas fa-undo-alt"></i>Retours</a>
+    					</li>
+	                    <li class="menu <?php if($page=='members'){ echo 'active';} ?>">
+      						<a href="view-users.php"><i class="fas fa-users"></i>Membres</a>
+    					</li>
+	                    <li class="menu <?php if($page=='rbook'){ echo 'active';} ?>">
+      						<a href="requested-books.php"><i class="fas fa-inbox"></i>Demandes de livres<?php if ($not > 0) { ?><span class="lms-menu-badge"><?php echo $not; ?></span><?php } ?></a>
+    					</li>
+	                    <li class="menu <?php if($page=='fine'){ echo 'active';} ?>">
+      						<a href="fine.php"><i class="fas fa-dollar-sign"></i>Amendes</a>
+    					</li>
+    				</ul>
+					<h3>Compte</h3>
+					<div class="border"></div>
+					<ul>
+	                    <li class="menu <?php if($page=='profile'){ echo 'active';} ?>">
       						<a href="profile.php"><i class="fas fa-id-card"></i>Profil</a>
     					</li>
-	                    <li class="menu <?php if($page=='sinfo'){ echo 'active';} ?>">
-      						<a href="all-student-info.php"><i class="fas fa-desktop"></i>Tous les étudiants</a>
-    					</li>
-    					<li class="menu <?php if($page=='tinfo'){ echo 'active';} ?>">
-      						<a href="all-teacher-info.php"><i class="fas fa-desktop"></i>Tous les enseignants</a>
-    					</li>
-    					<li class="menu menu-toggle2">
-      						<a href="#"><i class="fas fa-location-arrow"></i>Gérer les livres <span class="fa fa-chevron-down"></span></a>
-      						<ul class="menus2"><li><a href="add-book.php">Ajouter un livre</a></li>
-							<li><a href="display-books.php">Lister les livres</a></li>
-      						</ul>
-    					</li>
-	                   <li class="menu menu-toggle1">
-      						<a href="#"><i class="fas fa-list-alt"></i>Prêter un livre <span class="fa fa-chevron-down"></span></a>
-      						<ul class="menus1"><li><a href="student-issue-book.php">Prêter à un étudiant</a></li>
-							<li><a href="teacher-issue-book.php">Prêter à un enseignant</a></li>
-      						</ul>
-    					</li>
-    					<li class="menu menu-toggle3">
-      						<a href="#"><i class="fas fa-users"></i>Gérer les utilisateurs <span class="fa fa-chevron-down"></span></a>
-      						<ul class="menus3"><li><a href="add-student.php">Ajouter un étudiant</a></li>
-							<li><a href="add-teacher.php">Ajouter un enseignant</a></li>
-      						</ul>
-    					</li>
-    					 <li class="menu <?php if($page=='ibook'){ echo 'active';} ?>">
-      						<a href="issued-books.php"><i class="fas fa-bookmark"></i>Livres prêtés</a>
-    					</li>
-    					<li class="menu <?php if($page=='rbook'){ echo 'active';} ?>">
-      						<a href="requested-books.php"><i class="fas fa-book"></i>Demandes de livres</a>
-    					</li>
-    					<li class="menu menu-toggle4">
-      						<a href="#"><i class="far fa-share-square"></i>Envoyer un message <span class="fa fa-chevron-down"></span></a>
-      						<ul class="menus4"><li><a href="send-to-student.php">Envoyer à un étudiant</a></li>
-							<li><a href="send-to-teacher.php">Envoyer à un enseignant</a></li>
-      						</ul>
+	                    <li class="menu">
+      						<a href="logout.php"><i class="fas fa-sign-out-alt"></i>Déconnexion</a>
     					</li>
     				</ul>
 				</div>
@@ -117,13 +108,15 @@
 					<div class="header-profile text-right">
 						<ul>
                             <li class="icon">
-                                <a href="requested-books.php" ><i class="fas fa-bell"></i></a>
-                                <span class="count" onclick="window.location='requested-books.php'"><b><?php echo $not; ?></b></span>
+                                <a href="requested-books.php" title="Demandes de livres non lues"><i class="fas fa-bell"></i></a>
+                                <?php if ($not > 0) { ?>
+                                    <span class="count" onclick="window.location='requested-books.php'"><b><?php echo $not; ?></b></span>
+                                <?php } ?>
                             </li>
 							<li class="dropdown">
                                 <?php
                                      if ($lib) {
-                                         echo '<a href="" class="dropdown-toggle" data-toggle="dropdown">'
+                                         echo '<a href="profile.php" class="dropdown-toggle" data-toggle="dropdown">'
                                              . lms_avatar($lib["name"], 'lms-avatar-header')
                                              . '<span>' . e($_SESSION["username"]) . '</span></a>';
                                      }
@@ -134,7 +127,7 @@
                                             echo lms_avatar($lib["name"], 'lms-avatar-dropdown');
                                         }
                                         ?>
-										<p><?php echo $_SESSION["username"]; ?> — Bibliothécaire</p>
+										<p><?php echo e($_SESSION["username"]); ?> — Bibliothécaire</p>
 									</li>
 									<li class="user-footer">
 										<ul>
@@ -145,9 +138,9 @@
 												<a href="logout.php">Déconnexion</a>
 											</li>
 										</ul>
-									</li>														
+									</li>
 								</ul>
 							</li>
 						</ul>
-					</div>															
+					</div>
 				</div>

@@ -1,5 +1,12 @@
 <?php
 require_once __DIR__ . '/inc/db.php';
+
+session_start();
+if (!lms_current_librarian()) {
+    header('Location: login.php');
+    exit;
+}
+
 $id = isset($_GET["id"]) ? (int) $_GET["id"] : 0;
 
 q("update users set status = 'rejected' where id = ? and role in ('student','teacher')", array($id));
@@ -15,5 +22,5 @@ if ($email != '') {
 }
 ?>
 <script type="text/javascript">
-	window.location="status.php";
+	window.location="view-users.php";
 </script>

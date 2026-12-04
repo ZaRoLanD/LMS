@@ -1,16 +1,36 @@
-<?php 
-		 session_start();
-		if (!isset($_SESSION["username"])) {
-            ?>
-                <script type="text/javascript">
-                    window.location="login.php";
-                </script>
-            <?php
-        exit;
+<?php
+/**
+ * Retours : la liste des prêts encore ouverts, avec un bouton de retour
+ * par ligne. Remplace l'ancienne page de démonstration (données figées)
+ * et sert de point d'entrée « Retours » du menu.
+ */
+require_once __DIR__ . '/inc/db.php';
+
+session_start();
+if (!lms_current_librarian()) {
+    header('Location: login.php');
+    exit;
+}
+
+$page = 'return';
+include 'inc/header.php';
+
+$today = date('Y-m-d');
+$rows  = q_all(
+    "select l.*, u.name, u.username, u.role, u.email
+     from book_loans l
+     join users u on u.id = l.user_id
+     where l.returned_at is null
+     order by l.due_date, l.id"
+);
+
+$late = 0;
+foreach ($rows as $row) {
+    if ($row['due_date'] !== null && $today > $row['due_date']) {
+        $late++;
     }
-        include 'inc/header.php';
-        include 'inc/connection.php';
-	 ?>
+}
+?>
 	<!--dashboard area-->
 	<div class="dashboard-content">
 		<div class="dashboard-header">
@@ -24,91 +44,79 @@
 					<div class="col-md-6">
 						<div class="right text-right">
 							<a href="dashboard.php"><i class="fas fa-home"></i>Accueil</a>
-							<span class="disabled">Retour de livre</span>
+							<span class="disabled">Retours</span>
 						</div>
 					</div>
 				</div>
-				<div class="rBook">
-					<form action="" method="post" name="form1">
-                       <table class="table table-bordered">
-                           <tr>
-                               <td>
-                                   <select name="enr" class="form-control">
-                                        <option value="">14502000020</option>
-                                        <option value="">14502000007</option>
-                                        <option value="">14502000008</option>
-                                   </select>
-                               </td>
-                               <td>
-                                   <input type="submit" name="submit1" class="btn btn-info form-control" value="Rechercher">
-                               </td>
-                           </tr>
-                       </table>
-                   </form>
-                   <div class="row">
-						<div class="col-md-12">
-							<div class="rbook-info">
-								<table class="table  table-striped table-dark text-center">
-									<thead>
-										<tr>
-											<th>Matricule</th>
-											<th>Nom</th>
-											<th>Nom d'utilisateur</th>
-											<th>Semestre</th>
-											<th>Département</th>
-											<th>Titre</th>
-											<th>Date de prêt</th>
-											<th>E-mail</th>
-											<th>Téléphone</th>
-											<th>Retour</th>
-										</tr>
-									</thead>
-									<tbody>
-										<tr>
-											<td>14502000020</td>
-											<td>Mostafizur Rahman</td>
-											<td>utter333</td>
-											<td>8th</td>
-											<td>CSE</td>
-											<td>Computer Network & Secutity</td>
-											<td>22/03/19</td>
-											<td>mamun@gmail.com</td>
-											<td>01721585268</td>
-											<td ><a href="return.php" class="link">Retourner</a></td>
-										</tr>
-										<tr>
-											<td>14502000020</td>
-											<td>Mostafizur Rahman</td>
-											<td>utter333</td>
-											<td>8th</td>
-											<td>CSE</td>
-											<td>Computer Network & Secutity</td>
-											<td>22/03/19</td>
-											<td>mamun@gmail.com</td>
-											<td>01721585268</td>
-											<td><a href="return.php" .std-info>Retourner</a></td>
-										</tr>
-										<tr>
-											<td>14502000020</td>
-											<td>Mostafizur Rahman</td>
-											<td>utter333</td>
-											<td>8th</td>
-											<td>CSE</td>
-											<td>Designing for Safe Use</td>
-											<td>22/03/19</td>
-											<td>mamun@gmail.com</td>
-											<td>01721585268</td>
-											<td><a href="return.php" .std-info>Retourner</a></td>
-										</tr>
-									</tbody>
-								</table>
+			</div>
+			<div class="container">
+				<div class="row">
+					<div class="col-md-12">
+						<div class="lms-page-actions">
+							<a href="issued-books.php" class="btn btn-info"><i class="fas fa-list"></i> Tous les prêts</a>
+							<a href="student-issue-book.php" class="btn btn-info"><i class="fas fa-plus"></i> Prêter à un étudiant</a>
+							<a href="teacher-issue-book.php" class="btn btn-info"><i class="fas fa-plus"></i> Prêter à un enseignant</a>
+						</div>
+
+						<?php if ($late > 0) { ?>
+							<div class="alert alert-warning">
+								<strong><?php echo $late; ?></strong> prêt(s) en retard : le retour enregistre automatiquement une amende de 50.
 							</div>
+						<?php } ?>
+
+						<div class="rbook-info">
+							<table id="dtBasicExample" class="table table-striped table-dark text-center">
+								<thead>
+									<tr>
+										<th>Titre</th>
+										<th>Membre</th>
+										<th>Type</th>
+										<th>Date de prêt</th>
+										<th>Date d'échéance</th>
+										<th>État</th>
+										<th>Action</th>
+									</tr>
+								</thead>
+								<tbody>
+									<?php if (!count($rows)) { ?>
+										<tr>
+											<td colspan="7" class="lms-muted">Aucun livre n'est actuellement prêté.</td>
+										</tr>
+									<?php } ?>
+									<?php foreach ($rows as $row) {
+										$is_late = $row['due_date'] !== null && $today > $row['due_date'];
+										echo "<tr>";
+										echo "<td>"; echo e($row["book_title"]); echo "</td>";
+										echo "<td>"; echo e($row["name"]); echo " ("; echo e($row["username"]); echo ")"; echo "</td>";
+										echo "<td>"; echo e(lms_role_label($row["role"])); echo "</td>";
+										echo "<td>"; echo e($row["issue_date"]); echo "</td>";
+										echo "<td>"; echo e($row["due_date"]); echo "</td>";
+										echo "<td>"; echo $is_late ? "<b>En retard</b>" : "À rendre"; echo "</td>";
+										echo "<td>";
+										?>
+											<a href="return.php?id=<?php echo (int) $row["id"]; ?>"
+											   class="btn btn-info btn-sm"
+											   onclick="return confirm('Enregistrer le retour de « <?php echo e(addslashes($row["book_title"])); ?> » ?');">
+												<i class="fas fa-undo-alt"></i> Retourner
+											</a>
+										<?php
+										echo "</td>";
+										echo "</tr>";
+									} ?>
+								</tbody>
+							</table>
 						</div>
 					</div>
 				</div>
-			</div>					
+			</div>
 		</div>
 	</div>
-	<?php 
+	<?php
 		include 'inc/footer.php';
 	 ?>
+    <script>
+        $(document).ready(function () {
+            $('#dtBasicExample').DataTable();
+            $('.dataTables_length').addClass('bs-select');
+        });
+    </script>

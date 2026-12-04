@@ -766,6 +766,30 @@ html[data-lms-theme="dark"] #lms-theme-toggle .fa-moon { display: none; }
     transition: opacity .7s cubic-bezier(.2, .8, .2, 1), transform .7s cubic-bezier(.2, .8, .2, 1);
 }
 
+/* Icônes d'action des tableaux : sans style, les liens se réduisaient à
+ * des glyphes de 12–15 px collés les uns aux autres. */
+.lms-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    margin: 0 1px;
+    border-radius: 9px;
+    background: rgba(99, 102, 241, .10);
+    color: var(--lms-muted);
+    font-size: 14px;
+    text-decoration: none;
+    transition: background .25s, color .25s, transform .25s;
+}
+
+.lms-icon-btn:hover {
+    background: rgba(99, 102, 241, .22);
+    color: var(--lms-primary);
+    transform: translateY(-1px);
+    text-decoration: none;
+}
+
 /* ============================================================================
    RESPONSIVE — téléphone et tablette
    ----------------------------------------------------------------------------
@@ -882,17 +906,24 @@ html[data-lms-theme="dark"] #lms-theme-toggle .fa-moon { display: none; }
     /* --------------------------------------------------------- tiroir latéral */
     .main-content .left-sidebar {
         position: fixed;
-        top: var(--lms-mobile-bar-h, 58px);
-        bottom: 0;
+        /* `top: 58px` avec `height: auto` ne donnait pas un tiroir plein
+         * écran : il se posait sous la barre (l'avatar du profil passait
+         * dessous) et son contenu débordait sans pouvoir défiler.
+         * Hauteur explicite de la fenêtre, décalage sous la barre porté par
+         * le rembourrage, et c'est le menu interne qui défile. */
+        top: 0;
+        bottom: auto;
         left: 0;
+        height: 100vh;
+        height: 100dvh;
+        box-sizing: border-box;
+        padding-top: var(--lms-mobile-bar-h, 58px);
         width: min(86vw, 330px);
         max-width: 330px;
         min-height: 0;
-        height: auto;
         max-height: none;
         float: none;
-        overflow-y: auto;
-        overflow-x: hidden;
+        overflow: hidden;
         -webkit-overflow-scrolling: touch;
         transform: translateX(-102%);
         transition: transform .32s cubic-bezier(.2, .8, .2, 1);
@@ -943,7 +974,7 @@ html[data-lms-theme="dark"] #lms-theme-toggle .fa-moon { display: none; }
         word-break: break-word;
     }
 
-    .sidebar-menu { padding-top: 8px; }
+    .sidebar-menu { padding-top: 8px; min-height: 0; }
 
     .sidebar-menu h3 { margin-left: 18px; font-size: 12px; padding: 0; }
 
@@ -1172,14 +1203,12 @@ html[data-lms-theme="dark"] #lms-theme-toggle .fa-moon { display: none; }
 
     /* Icônes d'action dans les tableaux (corbeille, etc.) */
     .lms-icon-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
+        width: 44px;
+        height: 44px;
         min-width: 44px;
         min-height: 44px;
+        margin: 0;
         border-radius: 12px;
-        background: rgba(244, 63, 94, .14);
-        color: var(--lms-rose) !important;
         font-size: 16px;
     }
 
@@ -1440,4 +1469,99 @@ html[data-lms-theme="dark"] #lms-theme-toggle .fa-moon { display: none; }
 @media print {
     body::before, .left-sidebar, .content .inner, #lms-theme-toggle, #lms-to-top { display: none !important; }
     .content { width: 100% !important; }
+}
+
+/* ============================================================================
+   NAVIGATION SIMPLIFIÉE — menu plat, actions et filtres de liste
+   ============================================================================ */
+
+/* Compteur de demandes non lues dans le menu (remplace les sous-menus). */
+.sidebar-menu .lms-menu-badge {
+    float: right;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    margin-top: 7px;
+    border-radius: 10px;
+    background: var(--lms-rose);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 20px;
+    text-align: center;
+}
+
+/* Barre de boutons au-dessus d'une liste (inscrire, prêter, retourner…). */
+.lms-page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 4px 0 6px;
+}
+
+.lms-page-actions .btn { margin: 0 !important; }
+
+/* Filtre « Tous / Étudiants / Enseignants ». */
+.lms-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0 16px;
+}
+
+.lms-filter a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 1px solid var(--lms-border);
+    background: var(--lms-surface);
+    color: var(--lms-text);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.lms-filter a.is-current {
+    background: linear-gradient(135deg, var(--lms-btn-from), var(--lms-btn-to));
+    border-color: transparent;
+    color: #fff;
+}
+
+.lms-filter a:hover { text-decoration: none; filter: saturate(1.1); }
+
+/* Message discret dans une cellule de tableau (liste vide, précision). */
+.lms-muted { color: var(--lms-muted); font-style: italic; }
+
+/* Le design d'origine écrit les libellés en `capitalize`, d'où « Tableau De
+ * Bord », « Ajouter Un Livre », « Gérer Les Membres » : en français, seul le
+ * premier mot prend une majuscule. */
+.sidebar-menu ul li a,
+.dropdown-menu .user-footer a,
+.dashboard-header .left p span,
+.dashboard-header .right a,
+.dashboard-header .right span,
+.counterup .box h4 a,
+.counterup .box2 h4 a,
+.counterup .box3 h4 a,
+.counterup .box4 h4 a {
+    text-transform: none;
+}
+
+/* Le compteur de demandes non lues était positionné à gauche de l'en-tête :
+ * il chevauchait la cloche (et un « 0 » rouge restait affiché à vide). */
+.header-profile .icon { position: relative; }
+
+.header-profile .icon span.count {
+    left: 10px;
+    top: -7px;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background: var(--lms-rose);
+    font-size: 11px;
+    line-height: 18px;
+    box-shadow: 0 2px 8px rgba(2, 6, 23, .45);
 }

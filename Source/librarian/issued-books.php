@@ -30,6 +30,11 @@
 					</div>
 				</div>
 				<div class="issued-content">
+					<div class="lms-page-actions">
+						<a href="student-issue-book.php" class="btn btn-info"><i class="fas fa-plus"></i> Prêter à un étudiant</a>
+						<a href="teacher-issue-book.php" class="btn btn-info"><i class="fas fa-plus"></i> Prêter à un enseignant</a>
+						<a href="return-book.php" class="btn btn-info"><i class="fas fa-undo-alt"></i> Retours</a>
+					</div>
 					<div class="row">
 						<div class="col-md-12">
 							<div class="rbook-info status">

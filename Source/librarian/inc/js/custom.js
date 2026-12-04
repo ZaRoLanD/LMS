@@ -29,36 +29,9 @@ if (window.jQuery && $.fn.DataTable) {
     });
 }
 
-$( ".dropdown-toggle" ).click(function() {
-  $( ".dropdown-menu" ).toggle( "1000", function() {
-    // Animation complete.
-  });
-});
-$( ".menu-toggle1" ).click(function() {
-  $( ".menus1" ).toggle( "1000", function() {
-    // Animation complete.
-  });
-});
-$( ".menu-toggle2" ).click(function() {
-  $( ".menus2" ).toggle( "1000", function() {
-    // Animation complete.
-  });
-});
-$( ".menu-toggle3" ).click(function() {
-  $( ".menus3" ).toggle( "1000", function() {
-    // Animation complete.
-  });
-});
-$( ".menu-toggle5" ).click(function() {
-  $( ".menu3" ).toggle( "1000", function() {
-    // Animation complete.
-  });
-});
-$( ".menu-toggle4" ).click(function() {
-  $( ".menus4" ).toggle( "1000", function() {
-    // Animation complete.
-  });
-});
+/* Le menu latéral est plat (aucun sous-menu à replier) et la barre du haut
+ * utilise le menu déroulant natif de Bootstrap : plus de bascule manuelle
+ * qui ouvrait/fermait tous les menus à la fois. */
 
 $(document).ready(function(){
     $('.counter').counterUp({

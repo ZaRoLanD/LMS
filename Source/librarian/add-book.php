@@ -8,6 +8,7 @@
             <?php
         exit;
     }
+        $page = 'addbook';
         include 'inc/header.php';
         include 'inc/connection.php';
 	 ?>

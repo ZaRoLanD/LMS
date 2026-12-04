@@ -21,5 +21,5 @@ if ($email != '') {
 }
 ?>
 <script type="text/javascript">
-	window.location="status.php";
+	window.location="view-users.php";
 </script>

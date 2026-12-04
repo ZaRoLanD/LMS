@@ -11,7 +11,7 @@ if (!lms_current_librarian()) {
     exit;
 }
 
-$page = '';
+$page = 'ibook';
 include 'inc/header.php';
 
 $rdate = date("Y-m-d", strtotime("+30 days"));

@@ -42,5 +42,5 @@ if ($id > 0) {
     }
 }
 
-header('Location: status.php');
+header('Location: view-users.php');
 exit;

@@ -95,8 +95,17 @@ check('issued-books lists loans', $code === 200 && substr_count($body, 'return.p
 list($code, $body) = pg("$base/fine.php");
 check('fine page lists 11 fines', $code === 200 && substr_count($body, 'delete-fine.php?id=') === 11, "code=$code");
 
+list($code, $body) = pg("$base/view-users.php");
+check('members page lists 11 members', $code === 200 && substr_count($body, 'delete-user.php?id=') === 11, "code=$code");
+
 list($code, $body) = pg("$base/status.php");
-check('status page lists 11 members', $code === 200 && substr_count($body, 'approve.php?id=') === 22, "code=$code");
+check('status redirects to members', $code === 302, "code=$code");
+
+list($code, $body) = pg("$base/index.php");
+check('index redirects to login', $code === 302, "code=$code");
+
+list($code, $body) = pg("$base/return-book.php");
+check('return-book lists 5 open loans', $code === 200 && substr_count($body, 'return.php?id=') === 5, "code=$code");
 
 list($code, $body) = pg("$base/requested-books.php");
 check('requested-books lists 4', $code === 200 && substr_count($body, 'target="_blank">Voir</a>') === 4, "code=$code");

@@ -8,6 +8,7 @@
         <?php
         exit;
     }
+    $page = 'members';
     include 'inc/header.php';
     include 'inc/connection.php';
  ?>
@@ -64,8 +65,10 @@
                                                   order by u.username"
                                              );
 
+                                                // Préselection depuis la page Membres (?username=).
+                                                $preselect = isset($_GET["username"]) ? (string) $_GET["username"] : '';
                                                 foreach ($res as $row) {
-                                                    ?><option value="<?php echo e($row["username"])?>">
+                                                    ?><option value="<?php echo e($row["username"])?>" <?php echo $row["username"] === $preselect ? 'selected' : ''; ?>>
                                                     <?php  echo e($row["username"]. " (".$row["regno"].")"); ?>
                                                     </option><?php
                                                 } 

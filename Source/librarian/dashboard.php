@@ -25,7 +25,7 @@
 					<div class="col-md-6">
 						<div class="right text-right">
 							<a href="dashboard.php"><i class="fas fa-home"></i>Accueil</a>
-							<span class="disabled">tableau de bord</span>
+							<span class="disabled">Tableau de bord</span>
 						</div>
 					</div>
 				</div>
@@ -42,7 +42,7 @@
                                          echo $count;
                                     ?>
                                     </span></h3>
-								<h4><a href="#">Membres</a></h4>
+								<h4><a href="view-users.php">Membres</a></h4>
 							</div>
 						</div>
 					</div>
@@ -110,17 +110,17 @@
 								<i class="fas fa-user"></i>
 							</div>
 							<div class="text">
-								<h4 class="mt-20"><a href="add-student.php">Gérer les utilisateurs</a></h4>
+								<h4 class="mt-20"><a href="view-users.php">Gérer les membres</a></h4>
 							</div>
 						</div>
 					</div>
 					<div class="col-md-3 col-sm-3 col-xs-12 control">
 						<div class="box">
 							<div class="icon">
-								<i class="fab fa-staylinked"></i>
+								<i class="fas fa-undo-alt"></i>
 							</div>
 							<div class="text">
-								<h4 class="mt-20"><a href="status.php">Statuts</a></h4>
+								<h4 class="mt-20"><a href="return-book.php">Retours</a></h4>
 							</div>
 						</div>
 					</div>

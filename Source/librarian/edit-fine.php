@@ -11,7 +11,7 @@ if (!lms_current_librarian()) {
     exit;
 }
 
-$page = '';
+$page = 'fine';
 include 'inc/header.php';
 
 $id   = isset($_GET['id']) ? (int) $_GET['id'] : 0;

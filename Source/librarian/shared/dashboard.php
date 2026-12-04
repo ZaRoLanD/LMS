@@ -26,12 +26,18 @@ $res = lms_issued_books($user['id']);
 					<div class="col-md-6">
 						<div class="right text-right">
 							<a href="dashboard.php?role=<?php echo urlencode($role); ?>"><i class="fas fa-home"></i>Accueil</a>
-							<span class="disabled">tableau de bord</span>
+							<span class="disabled">Tableau de bord</span>
 						</div>
 					</div>
 				</div>
 			</div>
 			<div class="container">
+				<div class="lms-page-actions">
+					<a href="books.php?role=<?php echo urlencode($role); ?>" class="btn btn-info"><i class="fas fa-book"></i> Parcourir les livres</a>
+					<a href="request-book.php?role=<?php echo urlencode($role); ?>" class="btn btn-info"><i class="fas fa-book"></i> Demander un livre</a>
+					<a href="my-issued-books.php?role=<?php echo urlencode($role); ?>" class="btn btn-info"><i class="fas fa-bookmark"></i> Mes emprunts</a>
+					<a href="profile.php?role=<?php echo urlencode($role); ?>" class="btn btn-info"><i class="fas fa-id-card"></i> Mon profil</a>
+				</div>
 				<div class="row">
 					<div class="col-md-12">
 						<div class="st-issuedBook">
@@ -44,6 +50,11 @@ $res = lms_issued_books($user['id']);
 							   </tr>
 							</thead>
 							<tbody>
+								<?php if (!count($res)) { ?>
+									<tr>
+										<td colspan="4" class="lms-muted">Aucun emprunt pour le moment.</td>
+									</tr>
+								<?php } ?>
 								<?php foreach ($res as $row) {
                                     echo "<tr>";
                                     echo "<td>"; echo e($row["book_title"]); echo "</td>";

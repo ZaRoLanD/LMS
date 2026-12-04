@@ -8,6 +8,7 @@
         <?php
         exit;
     }
+    $page = 'members';
     include 'inc/header.php';
     include 'inc/connection.php';
 include 'inc/function.php';
