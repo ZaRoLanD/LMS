@@ -59,7 +59,7 @@
                                                     echo "<td>"; echo e($row["book_title"]); echo "</td>";
                                                     echo "<td>"; echo e($row["amount"]); echo "</td>";
 													echo "<td>";
-													?><a href="delete-fine.php?id=<?php echo $row["id"]; ?> " style="color: red"><i class="fas fa-trash"></i></a><?php
+													?><a href="edit-fine.php?id=<?php echo (int) $row["id"]; ?>" class="lms-icon-btn" title="Modifier cette amende"><i class="fas fa-edit"></i></a> <a href="delete-fine.php?id=<?php echo (int) $row["id"]; ?>" class="lms-icon-btn" style="color: red" title="Supprimer cette amende"><i class="fas fa-trash"></i></a><?php
 													echo "</td>";
                                                     echo "</tr>";
                                                 }

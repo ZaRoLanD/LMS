@@ -43,12 +43,13 @@
                                              <th>E-mail</th>
                                              <th>Téléphone</th>
                                              <th>Adresse</th>
+                                             <th>Action</th>
                                          </tr>
                                     </thead>
                                     <tbody>       
                                         <?php   
                                              $res = q_all(
-                                                 "select u.username, u.name, u.email, u.phone, u.address,
+                                                 "select u.id, u.username, u.name, u.email, u.phone, u.address,
                                                          tp.idno, tp.lecturer
                                                   from teacher_profiles tp
                                                   join users u on u.id = tp.user_id
@@ -63,6 +64,9 @@
                                                 echo "<td>"; echo e($row["email"]); echo "</td>";
                                                 echo "<td>"; echo e($row["phone"]); echo "</td>";
                                                 echo "<td>"; echo e($row["address"]); echo "</td>";
+                                                echo "<td>";
+                                                ?><a href="edit-user.php?id=<?php echo (int) $row["id"]; ?>" class="lms-icon-btn" title="Modifier ce membre"><i class="fas fa-edit"></i></a><?php
+                                                echo "</td>";
                                                 echo "</tr>";
                                             }
                                         ?>

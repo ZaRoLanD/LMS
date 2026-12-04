@@ -58,6 +58,7 @@
                                                         <ul>
                                                             <li><a href="approve.php?id=<?php echo $row["id"]; ?>"><i class="fas fa-location-arrow"></i></a></li>
                                                             <li><a href="notapprove.php?id=<?php echo $row["id"]; ?>"><i class="fas fa-allergies"></i></a></li>
+                                                            <li><a href="edit-user.php?id=<?php echo (int) $row["id"]; ?>" title="Modifier ce compte"><i class="fas fa-edit"></i></a></li>
                                                         </ul>
                                                     <?php
                                                     echo "</td>";

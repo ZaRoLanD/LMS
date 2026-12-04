@@ -61,7 +61,8 @@
                                             echo "<td>"; echo e($row["email"]); echo "</td>";
                                             echo "<td>"; echo e($row["book_title"]); echo "</td>";
                                             echo "<td>";
-                                            ?><a href="<?php echo e($row['url']); ?>" target="_blank">Voir</a><?php
+                                            ?><a href="<?php echo e($row['url']); ?>" target="_blank">Voir</a>
+                                            <a href="delete-request.php?id=<?php echo (int) $row['id']; ?>" class="lms-icon-btn" title="Supprimer cette demande" onclick="return confirm('Supprimer cette demande de livre ?');"><i class="fas fa-trash"></i></a><?php
                                             echo "</td>";
                                             echo "</tr>";
                                         }

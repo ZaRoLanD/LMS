@@ -45,6 +45,7 @@ $rows = q_all(
                             <th>Titre</th>
                             <th>Message</th>
                             <th>Date</th>
+                            <th></th>
                         </tr>
                         <?php foreach ($rows as $row) {
                                  echo "<tr>";
@@ -52,6 +53,9 @@ $rows = q_all(
                                  echo "<td>"; echo e($row["title"]); echo "</td>";
                                  echo "<td>"; echo e($row["body"]); echo "</td>";
                                  echo "<td>"; echo e($row["sent_at"]); echo "</td>";
+                                 echo "<td>";
+                                 ?><a href="delete-message.php?id=<?php echo (int) $row["id"]; ?>&amp;role=<?php echo urlencode($role); ?>" title="Supprimer ce message" onclick="return confirm('Supprimer ce message ?');"><i class="fas fa-trash"></i></a><?php
+                                 echo "</td>";
                                  echo "</tr>";
                              }
                         ?>

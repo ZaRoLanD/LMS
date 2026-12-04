@@ -44,7 +44,7 @@
                                     <th>Prix</th>
                                     <th>Quantité</th>
                                     <th>Disponibles</th>
-                                    <th>Supprimer</th>
+                                    <th>Actions</th>
                                 </tr>
                            </thead>
                             
@@ -76,7 +76,8 @@
                                     echo e($row["available"]);
                                     echo "</td>";
                                      echo "<td>";
-                                    ?><a href="delete-book.php?id=<?php echo (int) $row["id"]; ?>" class="lms-icon-btn" title="Supprimer ce livre"><i class="fas fa-trash"></i></a><?php
+                                    ?><a href="update-details.php?id=<?php echo (int) $row["id"]; ?>" class="lms-icon-btn" title="Modifier ce livre"><i class="fas fa-edit"></i></a>
+                                    <a href="delete-book.php?id=<?php echo (int) $row["id"]; ?>" class="lms-icon-btn" title="Supprimer ce livre"><i class="fas fa-trash"></i></a><?php
                                     echo "</td>";
                                     echo "</tr>";
                                 }
